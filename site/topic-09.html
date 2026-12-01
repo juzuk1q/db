@@ -1,0 +1,1725 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Практические и ситуационные задания — ОПБД</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-topic="9">
+<a class="button skip-link" href="#content">К содержанию</a>
+<div class="frame">
+<aside class="sidebar" id="side-nav"><div class="sidebar-head"><a class="brand" href="index.html" aria-label="ОПБД — главная"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="brand-name">ОПБД</span></a><button class="menu-close" id="menu-close" type="button" aria-label="Закрыть оглавление">×</button></div><nav aria-label="Навигация по курсу"><a class="nav-link" href="index.html"><span>Главная</span></a><p class="nav-heading" id="nav-heading">Темы курса</p><a class="nav-link" href="topic-01.html"><span class="nav-index" aria-hidden="true">01</span><span>Основы баз данных и модели</span></a><a class="nav-link" href="topic-02.html"><span class="nav-index" aria-hidden="true">02</span><span>Реляционная модель и целостность</span></a><a class="nav-link" href="topic-03.html"><span class="nav-index" aria-hidden="true">03</span><span>Проектирование и ER-моделирование</span></a><a class="nav-link" href="topic-04.html"><span class="nav-index" aria-hidden="true">04</span><span>Нормализация и средства проектирования</span></a><a class="nav-link" href="topic-05.html"><span class="nav-index" aria-hidden="true">05</span><span>Основы SQL и структура таблиц</span></a><a class="nav-link" href="topic-06.html"><span class="nav-index" aria-hidden="true">06</span><span>Изменение и выборка данных</span></a><a class="nav-link" href="topic-07.html"><span class="nav-index" aria-hidden="true">07</span><span>Сортировка, группировка и объединение</span></a><a class="nav-link" href="topic-08.html"><span class="nav-index" aria-hidden="true">08</span><span>Хранимые процедуры и триггеры</span></a><a class="nav-link" href="topic-09.html" aria-current="page"><span class="nav-index" aria-hidden="true">09</span><span>Практические и ситуационные задания</span></a><div class="nav-resource"><a class="nav-link" href="practice.html"><span>Тренажёр практики</span></a><a class="nav-link" href="exam-questions.html"><span>Вопросы экзамена</span></a><a class="nav-link" href="quiz.html"><span>Тест</span></a><a class="nav-link" href="glossary.html"><span>Глоссарий</span></a><a class="nav-link" href="cheatsheet.html"><span>Шпаргалка</span></a></div></nav></aside>
+<div class="page-shell">
+<header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-controls="side-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Оглавление</button><span class="location">Тема 09 из 09</span><button id="theme" type="button" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Тёмная тема</span></button></header>
+<main class="page-topic-09" id="content" tabindex="-1">
+<h1>Практические и ситуационные задания</h1><p>Решения к обоим PDF. Каждый пример SQLite самодостаточен. Запускайте его в отдельной пустой базе.</p><p><a href="#variants">16 практических вариантов</a> · <a href="#cases">30 ситуационных задач</a></p><p class="muted">Экзамен.pdf, разделы 3.4–3.5; примерный перечень, стр. 2–3; лекция 7–8</p><h2>Это надо знать на экзамене</h2><ol><li>Практические варианты связывают категорию и объект отношением 1:N, а запись операции связывает объект с участником.</li><li>В отчёте выбирайте нужный статус; положительную стоимость проверяйте там, где это требуется.</li><li>Для поиска людей без любых событий подходит NOT EXISTS по ключу участника. <span class="badge">Дополнено ИИ</span></li><li>Подзапрос со средним использует только завершённые операции, поскольку именно с ними сравнивают значение. <span class="badge">Дополнено ИИ</span></li><li>Составной ключ пары студент–курс предотвращает повтор записи.</li><li>Защита истории продаж требует изменить каскад на ограничение и деактивировать покупателя. <span class="badge">Дополнено ИИ</span></li><li>При ошибке между оформлением и сменой статуса незавершённую транзакцию откатывают.</li></ol><h2>Типичные ошибки</h2><ul><li>Сравнивать завершённую операцию со средней по всем статусам.</li><li>Использовать каскадное удаление, когда историю требуется сохранить.</li></ul><h2>Самопроверка</h2><div class="study-tools" role="group" aria-label="Управление ответами"><button id="open-all" type="button">Раскрыть все</button><button id="close-all" type="button">Свернуть все</button></div><details id="check-1"><summary>Какие события попадают в демонстрационный октябрьский отчёт?</summary><p>События 1 и 2. Событие 3 датировано ноябрём, а 4 относится к другой группе и не завершено.</p><span class="badge">Дополнено ИИ</span></details><details id="check-2"><summary>Что будет с продажами и позициями при исходном каскаде?</summary><p>Будут удалены продажи покупателя и строки позиций этих продаж, если FK включены.</p><span class="badge">Дополнено ИИ</span></details><details id="check-3"><summary>Какой результат даст отчёт по участникам с двумя завершёнными событиями?</summary><p>В пробном наборе участник 1, две операции, 40000 копеек.</p><span class="badge">Дополнено ИИ</span></details><details id="check-4"><summary>Почему при восстановлении битого FK нельзя подставить произвольного клиента?</summary><p>История останется формально связанной, но потеряет достоверность. Ссылку восстанавливают по первичным данным.</p><span class="badge">Дополнено ИИ</span></details><details id="check-5"><summary>В какой таблице из ситуации 10 находится составной ключ?</summary><p>В Enrollments, PRIMARY KEY(student_id, course_id). Оба столбца одновременно являются отдельными FK.</p><span class="badge">Дополнено ИИ</span></details><label><input type="checkbox" data-done="topic9"> Тема изучена</label><h2 id="variants">Практические варианты</h2><p>15 вариантов из «Экзамен.pdf» и «Типография» из примерных заданий. Суммы хранятся в копейках. Даты в демонстрации записаны в формате YYYY-MM-DD.</p><details id="practical-01"><summary>1. Платные приёмы</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Отделения 1:N Врачи 1:N Приёмы N:1 Пациенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">departments</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">doctors</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">patients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">visits</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Отделения» связан 1:N с «Врачи». Каждая строка «Приёмы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE departments (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE doctors (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    staff_number TEXT NOT NULL UNIQUE,
+    specialty TEXT NOT NULL,
+    department_id INTEGER NOT NULL REFERENCES departments(id) ON DELETE RESTRICT
+);
+CREATE TABLE patients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    card_number TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE visits (
+    id INTEGER PRIMARY KEY,
+    doctor_id INTEGER NOT NULL REFERENCES doctors(id) ON DELETE RESTRICT,
+    patient_id INTEGER NOT NULL REFERENCES patients(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    duration_minutes INTEGER NOT NULL CHECK(typeof(duration_minutes) = &#x27;integer&#x27; AND duration_minutes &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;performed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO departments VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO doctors (id, name, staff_number, specialty, department_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Терапевт&#x27;, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Терапевт&#x27;, 2);
+INSERT INTO patients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO visits
+    (id, doctor_id, patient_id, recorded_on, duration_minutes, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;performed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;performed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;performed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.duration_minutes, f.total_kopecks, f.status
+FROM visits AS f
+JOIN doctors AS o ON o.id = f.doctor_id
+JOIN patients AS u ON u.id = f.patient_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM visits AS f
+JOIN doctors AS o ON o.id = f.doctor_id
+WHERE o.department_id = 1 AND f.status = &#x27;performed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM patients AS u
+JOIN visits AS f ON f.patient_id = u.id
+WHERE f.status = &#x27;performed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM patients AS u
+WHERE NOT EXISTS (SELECT 1 FROM visits AS f WHERE f.patient_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM visits AS f
+WHERE f.status = &#x27;performed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM visits WHERE status = &#x27;performed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO visits
+    (id, doctor_id, patient_id, recorded_on, duration_minutes, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE visits SET status = &#x27;performed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM visits WHERE id = 5;</code></pre></details><details id="practical-02"><summary>2. Запись на курсы</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления 1:N Курсы 1:N Записи на обучение N:1 Студенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">tracks</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">courses</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">students</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">enrollments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления» связан 1:N с «Курсы». Каждая строка «Записи на обучение» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE tracks (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE courses (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    course_code TEXT NOT NULL UNIQUE,
+    base_price_kopecks INTEGER NOT NULL CHECK(typeof(base_price_kopecks)=&#x27;integer&#x27; AND base_price_kopecks &gt;= 0),
+    track_id INTEGER NOT NULL REFERENCES tracks(id) ON DELETE RESTRICT
+);
+CREATE TABLE students (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    student_card TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE enrollments (
+    id INTEGER PRIMARY KEY,
+    course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE RESTRICT,
+    student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    study_hours INTEGER NOT NULL CHECK(typeof(study_hours) = &#x27;integer&#x27; AND study_hours &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;finished&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO tracks VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO courses (id, name, course_code, base_price_kopecks, track_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO students VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO enrollments
+    (id, course_id, student_id, recorded_on, study_hours, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;finished&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;finished&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;finished&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.study_hours, f.total_kopecks, f.status
+FROM enrollments AS f
+JOIN courses AS o ON o.id = f.course_id
+JOIN students AS u ON u.id = f.student_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM enrollments AS f
+JOIN courses AS o ON o.id = f.course_id
+WHERE o.track_id = 1 AND f.status = &#x27;finished&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM students AS u
+JOIN enrollments AS f ON f.student_id = u.id
+WHERE f.status = &#x27;finished&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM students AS u
+WHERE NOT EXISTS (SELECT 1 FROM enrollments AS f WHERE f.student_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM enrollments AS f
+WHERE f.status = &#x27;finished&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM enrollments WHERE status = &#x27;finished&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO enrollments
+    (id, course_id, student_id, recorded_on, study_hours, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE enrollments SET status = &#x27;finished&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM enrollments WHERE id = 5;</code></pre></details><details id="practical-03"><summary>3. Выдача книг</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Экземпляры книг 1:N Выдачи N:1 Читатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">book_copies</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">readers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">loans</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» связан 1:N с «Экземпляры книг». Каждая строка «Выдачи» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE genres (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE book_copies (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    inventory_number TEXT NOT NULL UNIQUE,
+    author TEXT NOT NULL,
+    genre_id INTEGER NOT NULL REFERENCES genres(id) ON DELETE RESTRICT
+);
+CREATE TABLE readers (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    reader_card TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE loans (
+    id INTEGER PRIMARY KEY,
+    copy_id INTEGER NOT NULL REFERENCES book_copies(id) ON DELETE RESTRICT,
+    reader_id INTEGER NOT NULL REFERENCES readers(id) ON DELETE RESTRICT,
+    issued_on TEXT NOT NULL,
+    loan_days INTEGER NOT NULL CHECK(typeof(loan_days) = &#x27;integer&#x27; AND loan_days &gt; 0),
+    fine_kopecks INTEGER NOT NULL CHECK(typeof(fine_kopecks) = &#x27;integer&#x27; AND fine_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;issued&#x27;
+        CHECK(status IN (&#x27;issued&#x27;, &#x27;returned&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO genres VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO book_copies (id, name, inventory_number, author, genre_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Автор&#x27;, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Автор&#x27;, 2);
+INSERT INTO readers VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO loans
+    (id, copy_id, reader_id, issued_on, loan_days, fine_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;returned&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;returned&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;returned&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;issued&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.issued_on, f.loan_days, f.fine_kopecks, f.status
+FROM loans AS f
+JOIN book_copies AS o ON o.id = f.copy_id
+JOIN readers AS u ON u.id = f.reader_id
+ORDER BY f.issued_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM loans AS f
+JOIN book_copies AS o ON o.id = f.copy_id
+WHERE o.genre_id = 1 AND f.status = &#x27;returned&#x27; AND f.fine_kopecks &gt; 0
+  AND f.issued_on &gt;= &#x27;2026-10-01&#x27; AND f.issued_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.fine_kopecks) AS amount_kopecks
+FROM readers AS u
+JOIN loans AS f ON f.reader_id = u.id
+WHERE f.status = &#x27;returned&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM readers AS u
+WHERE NOT EXISTS (SELECT 1 FROM loans AS f WHERE f.reader_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.fine_kopecks
+FROM loans AS f
+WHERE f.status = &#x27;returned&#x27;
+  AND f.fine_kopecks &gt; (SELECT AVG(fine_kopecks) FROM loans WHERE status = &#x27;returned&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO loans
+    (id, copy_id, reader_id, issued_on, loan_days, fine_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE loans SET status = &#x27;returned&#x27; WHERE id = 5 AND status = &#x27;issued&#x27;;
+COMMIT;
+SELECT id, status FROM loans WHERE id = 5;</code></pre></details><details id="practical-04"><summary>4. Продажи товаров</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории 1:N Товары 1:N Продажи N:1 Покупатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">products</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">buyers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">sales</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории» связан 1:N с «Товары». Каждая строка «Продажи» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    sku TEXT NOT NULL UNIQUE,
+    current_price_kopecks INTEGER NOT NULL CHECK(typeof(current_price_kopecks)=&#x27;integer&#x27; AND current_price_kopecks &gt;= 0),
+    category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT
+);
+CREATE TABLE buyers (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    card_number TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE sales (
+    id INTEGER PRIMARY KEY,
+    product_id INTEGER NOT NULL REFERENCES products(id) ON DELETE RESTRICT,
+    buyer_id INTEGER NOT NULL REFERENCES buyers(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    units INTEGER NOT NULL CHECK(typeof(units) = &#x27;integer&#x27; AND units &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO products (id, name, sku, current_price_kopecks, category_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO buyers VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO sales
+    (id, product_id, buyer_id, recorded_on, units, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.units, f.total_kopecks, f.status
+FROM sales AS f
+JOIN products AS o ON o.id = f.product_id
+JOIN buyers AS u ON u.id = f.buyer_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM sales AS f
+JOIN products AS o ON o.id = f.product_id
+WHERE o.category_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM buyers AS u
+JOIN sales AS f ON f.buyer_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM buyers AS u
+WHERE NOT EXISTS (SELECT 1 FROM sales AS f WHERE f.buyer_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM sales AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM sales WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO sales
+    (id, product_id, buyer_id, recorded_on, units, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE sales SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM sales WHERE id = 5;</code></pre></details><details id="practical-05"><summary>5. Гостиница</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы номеров 1:N Номера 1:N Бронирования N:1 Гости"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">room_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">rooms</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">guests</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы номеров» связан 1:N с «Номера». Каждая строка «Бронирования» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE room_types (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE rooms (
+    id INTEGER PRIMARY KEY,
+    room_number TEXT NOT NULL UNIQUE,
+    daily_price_kopecks INTEGER NOT NULL CHECK(typeof(daily_price_kopecks)=&#x27;integer&#x27; AND daily_price_kopecks &gt;= 0),
+    room_type_id INTEGER NOT NULL REFERENCES room_types(id) ON DELETE RESTRICT
+);
+CREATE TABLE guests (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    guest_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE bookings (
+    id INTEGER PRIMARY KEY,
+    room_id INTEGER NOT NULL REFERENCES rooms(id) ON DELETE RESTRICT,
+    guest_id INTEGER NOT NULL REFERENCES guests(id) ON DELETE RESTRICT,
+    arrival_on TEXT NOT NULL,
+    nights INTEGER NOT NULL CHECK(typeof(nights) = &#x27;integer&#x27; AND nights &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;finished&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO room_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO rooms (id, room_number, daily_price_kopecks, room_type_id) VALUES
+(1, &#x27;101&#x27;, 50000, 1),
+(2, &#x27;102&#x27;, 50000, 2);
+INSERT INTO guests VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO bookings
+    (id, room_id, guest_id, arrival_on, nights, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;finished&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;finished&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;finished&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.room_number AS object_name, u.full_name,
+       f.arrival_on, f.nights, f.total_kopecks, f.status
+FROM bookings AS f
+JOIN rooms AS o ON o.id = f.room_id
+JOIN guests AS u ON u.id = f.guest_id
+ORDER BY f.arrival_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM bookings AS f
+JOIN rooms AS o ON o.id = f.room_id
+WHERE o.room_type_id = 1 AND f.status = &#x27;finished&#x27; AND f.total_kopecks &gt; 0
+  AND f.arrival_on &gt;= &#x27;2026-10-01&#x27; AND f.arrival_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM guests AS u
+JOIN bookings AS f ON f.guest_id = u.id
+WHERE f.status = &#x27;finished&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM guests AS u
+WHERE NOT EXISTS (SELECT 1 FROM bookings AS f WHERE f.guest_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM bookings AS f
+WHERE f.status = &#x27;finished&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM bookings WHERE status = &#x27;finished&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO bookings
+    (id, room_id, guest_id, arrival_on, nights, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE bookings SET status = &#x27;finished&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM bookings WHERE id = 5;</code></pre></details><details id="practical-06"><summary>6. Автосервис</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Заказы N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">work_orders</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» связан 1:N с «Услуги». Каждая строка «Заказы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE service_categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE services (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    service_code TEXT NOT NULL UNIQUE,
+    hourly_price_kopecks INTEGER NOT NULL CHECK(typeof(hourly_price_kopecks)=&#x27;integer&#x27; AND hourly_price_kopecks &gt;= 0),
+    category_id INTEGER NOT NULL REFERENCES service_categories(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE work_orders (
+    id INTEGER PRIMARY KEY,
+    service_id INTEGER NOT NULL REFERENCES services(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    labor_hours INTEGER NOT NULL CHECK(typeof(labor_hours) = &#x27;integer&#x27; AND labor_hours &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO service_categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO services (id, name, service_code, hourly_price_kopecks, category_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO work_orders
+    (id, service_id, client_id, recorded_on, labor_hours, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.labor_hours, f.total_kopecks, f.status
+FROM work_orders AS f
+JOIN services AS o ON o.id = f.service_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM work_orders AS f
+JOIN services AS o ON o.id = f.service_id
+WHERE o.category_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN work_orders AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM work_orders AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM work_orders AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM work_orders WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO work_orders
+    (id, service_id, client_id, recorded_on, labor_hours, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE work_orders SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM work_orders WHERE id = 5;</code></pre></details><details id="practical-07"><summary>7. Кинотеатр</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Фильмы 1:N Брони билетов N:1 Зрители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">films</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">viewers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">ticket_bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» связан 1:N с «Фильмы». Каждая строка «Брони билетов» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE genres (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE films (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    film_code TEXT NOT NULL UNIQUE,
+    duration_minutes INTEGER NOT NULL CHECK(typeof(duration_minutes)=&#x27;integer&#x27; AND duration_minutes &gt;= 0),
+    genre_id INTEGER NOT NULL REFERENCES genres(id) ON DELETE RESTRICT
+);
+CREATE TABLE viewers (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    viewer_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE ticket_bookings (
+    id INTEGER PRIMARY KEY,
+    film_id INTEGER NOT NULL REFERENCES films(id) ON DELETE RESTRICT,
+    viewer_id INTEGER NOT NULL REFERENCES viewers(id) ON DELETE RESTRICT,
+    booked_on TEXT NOT NULL,
+    tickets INTEGER NOT NULL CHECK(typeof(tickets) = &#x27;integer&#x27; AND tickets &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;reserved&#x27;
+        CHECK(status IN (&#x27;reserved&#x27;, &#x27;purchased&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO genres VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO films (id, name, film_code, duration_minutes, genre_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 110, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 110, 2);
+INSERT INTO viewers VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO ticket_bookings
+    (id, film_id, viewer_id, booked_on, tickets, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;purchased&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;purchased&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;purchased&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;reserved&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.booked_on, f.tickets, f.total_kopecks, f.status
+FROM ticket_bookings AS f
+JOIN films AS o ON o.id = f.film_id
+JOIN viewers AS u ON u.id = f.viewer_id
+ORDER BY f.booked_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM ticket_bookings AS f
+JOIN films AS o ON o.id = f.film_id
+WHERE o.genre_id = 1 AND f.status = &#x27;purchased&#x27; AND f.total_kopecks &gt; 0
+  AND f.booked_on &gt;= &#x27;2026-10-01&#x27; AND f.booked_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM viewers AS u
+JOIN ticket_bookings AS f ON f.viewer_id = u.id
+WHERE f.status = &#x27;purchased&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM viewers AS u
+WHERE NOT EXISTS (SELECT 1 FROM ticket_bookings AS f WHERE f.viewer_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM ticket_bookings AS f
+WHERE f.status = &#x27;purchased&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM ticket_bookings WHERE status = &#x27;purchased&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO ticket_bookings
+    (id, film_id, viewer_id, booked_on, tickets, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE ticket_bookings SET status = &#x27;purchased&#x27; WHERE id = 5 AND status = &#x27;reserved&#x27;;
+COMMIT;
+SELECT id, status FROM ticket_bookings WHERE id = 5;</code></pre></details><details id="practical-08"><summary>8. Фитнес</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления занятий 1:N Тарифы 1:N Абонементы N:1 Посетители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">directions</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tariffs</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">visitors</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">memberships</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления занятий» связан 1:N с «Тарифы». Каждая строка «Абонементы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE directions (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE tariffs (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    tariff_code TEXT NOT NULL UNIQUE,
+    base_price_kopecks INTEGER NOT NULL CHECK(typeof(base_price_kopecks)=&#x27;integer&#x27; AND base_price_kopecks &gt;= 0),
+    direction_id INTEGER NOT NULL REFERENCES directions(id) ON DELETE RESTRICT
+);
+CREATE TABLE visitors (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    club_card TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE memberships (
+    id INTEGER PRIMARY KEY,
+    tariff_id INTEGER NOT NULL REFERENCES tariffs(id) ON DELETE RESTRICT,
+    visitor_id INTEGER NOT NULL REFERENCES visitors(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    valid_days INTEGER NOT NULL CHECK(typeof(valid_days) = &#x27;integer&#x27; AND valid_days &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;applied&#x27;
+        CHECK(status IN (&#x27;applied&#x27;, &#x27;paid_and_issued&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO directions VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO tariffs (id, name, tariff_code, base_price_kopecks, direction_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO visitors VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO memberships
+    (id, tariff_id, visitor_id, recorded_on, valid_days, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;paid_and_issued&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;paid_and_issued&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;paid_and_issued&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;applied&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.valid_days, f.total_kopecks, f.status
+FROM memberships AS f
+JOIN tariffs AS o ON o.id = f.tariff_id
+JOIN visitors AS u ON u.id = f.visitor_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM memberships AS f
+JOIN tariffs AS o ON o.id = f.tariff_id
+WHERE o.direction_id = 1 AND f.status = &#x27;paid_and_issued&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM visitors AS u
+JOIN memberships AS f ON f.visitor_id = u.id
+WHERE f.status = &#x27;paid_and_issued&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM visitors AS u
+WHERE NOT EXISTS (SELECT 1 FROM memberships AS f WHERE f.visitor_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM memberships AS f
+WHERE f.status = &#x27;paid_and_issued&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM memberships WHERE status = &#x27;paid_and_issued&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO memberships
+    (id, tariff_id, visitor_id, recorded_on, valid_days, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE memberships SET status = &#x27;paid_and_issued&#x27; WHERE id = 5 AND status = &#x27;applied&#x27;;
+COMMIT;
+SELECT id, status FROM memberships WHERE id = 5;</code></pre></details><details id="practical-09"><summary>9. Туризм</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Страны 1:N Туры 1:N Заявки на туры N:1 Туристы"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">countries</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tours</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">tourists</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">applications</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Страны» связан 1:N с «Туры». Каждая строка «Заявки на туры» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE countries (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE tours (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    tour_code TEXT NOT NULL UNIQUE,
+    person_price_kopecks INTEGER NOT NULL CHECK(typeof(person_price_kopecks)=&#x27;integer&#x27; AND person_price_kopecks &gt;= 0),
+    countrie_id INTEGER NOT NULL REFERENCES countries(id) ON DELETE RESTRICT
+);
+CREATE TABLE tourists (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    tourist_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE applications (
+    id INTEGER PRIMARY KEY,
+    tour_id INTEGER NOT NULL REFERENCES tours(id) ON DELETE RESTRICT,
+    tourist_id INTEGER NOT NULL REFERENCES tourists(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    participants INTEGER NOT NULL CHECK(typeof(participants) = &#x27;integer&#x27; AND participants &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;submitted&#x27;
+        CHECK(status IN (&#x27;submitted&#x27;, &#x27;confirmed_and_paid&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO countries VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO tours (id, name, tour_code, person_price_kopecks, countrie_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO tourists VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO applications
+    (id, tour_id, tourist_id, recorded_on, participants, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;confirmed_and_paid&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;confirmed_and_paid&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;confirmed_and_paid&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;submitted&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.participants, f.total_kopecks, f.status
+FROM applications AS f
+JOIN tours AS o ON o.id = f.tour_id
+JOIN tourists AS u ON u.id = f.tourist_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM applications AS f
+JOIN tours AS o ON o.id = f.tour_id
+WHERE o.countrie_id = 1 AND f.status = &#x27;confirmed_and_paid&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM tourists AS u
+JOIN applications AS f ON f.tourist_id = u.id
+WHERE f.status = &#x27;confirmed_and_paid&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM tourists AS u
+WHERE NOT EXISTS (SELECT 1 FROM applications AS f WHERE f.tourist_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM applications AS f
+WHERE f.status = &#x27;confirmed_and_paid&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM applications WHERE status = &#x27;confirmed_and_paid&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO applications
+    (id, tour_id, tourist_id, recorded_on, participants, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE applications SET status = &#x27;confirmed_and_paid&#x27; WHERE id = 5 AND status = &#x27;submitted&#x27;;
+COMMIT;
+SELECT id, status FROM applications WHERE id = 5;</code></pre></details><details id="practical-10"><summary>10. Ветеринарная клиника</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды животных 1:N Животные 1:N Посещения N:1 Врачи"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">species</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">animals</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">vets</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды животных» связан 1:N с «Животные». Каждая строка «Посещения» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE species (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE animals (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    vet_card TEXT NOT NULL UNIQUE,
+    birth_year INTEGER NOT NULL CHECK(typeof(birth_year)=&#x27;integer&#x27; AND birth_year &gt;= 0),
+    species_id INTEGER NOT NULL REFERENCES species(id) ON DELETE RESTRICT
+);
+CREATE TABLE vets (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    staff_number TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE appointments (
+    id INTEGER PRIMARY KEY,
+    animal_id INTEGER NOT NULL REFERENCES animals(id) ON DELETE RESTRICT,
+    vet_id INTEGER NOT NULL REFERENCES vets(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    duration_minutes INTEGER NOT NULL CHECK(typeof(duration_minutes) = &#x27;integer&#x27; AND duration_minutes &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;performed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO species VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO animals (id, name, vet_card, birth_year, species_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 2021, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 2021, 2);
+INSERT INTO vets VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO appointments
+    (id, animal_id, vet_id, recorded_on, duration_minutes, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;performed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;performed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;performed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.duration_minutes, f.total_kopecks, f.status
+FROM appointments AS f
+JOIN animals AS o ON o.id = f.animal_id
+JOIN vets AS u ON u.id = f.vet_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM appointments AS f
+JOIN animals AS o ON o.id = f.animal_id
+WHERE o.species_id = 1 AND f.status = &#x27;performed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM vets AS u
+JOIN appointments AS f ON f.vet_id = u.id
+WHERE f.status = &#x27;performed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM vets AS u
+WHERE NOT EXISTS (SELECT 1 FROM appointments AS f WHERE f.vet_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM appointments AS f
+WHERE f.status = &#x27;performed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM appointments WHERE status = &#x27;performed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO appointments
+    (id, animal_id, vet_id, recorded_on, duration_minutes, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE appointments SET status = &#x27;performed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM appointments WHERE id = 5;</code></pre></details><details id="practical-11"><summary>11. Прокат</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории оборудования 1:N Оборудование 1:N Операции проката N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">equipment_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">equipment</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">rentals</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории оборудования» связан 1:N с «Оборудование». Каждая строка «Операции проката» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE equipment_types (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE equipment (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    inventory_number TEXT NOT NULL UNIQUE,
+    daily_price_kopecks INTEGER NOT NULL CHECK(typeof(daily_price_kopecks)=&#x27;integer&#x27; AND daily_price_kopecks &gt;= 0),
+    equipment_type_id INTEGER NOT NULL REFERENCES equipment_types(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE rentals (
+    id INTEGER PRIMARY KEY,
+    equipment_id INTEGER NOT NULL REFERENCES equipment(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    started_on TEXT NOT NULL,
+    rental_days INTEGER NOT NULL CHECK(typeof(rental_days) = &#x27;integer&#x27; AND rental_days &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO equipment_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO equipment (id, name, inventory_number, daily_price_kopecks, equipment_type_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO rentals
+    (id, equipment_id, client_id, started_on, rental_days, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.started_on, f.rental_days, f.total_kopecks, f.status
+FROM rentals AS f
+JOIN equipment AS o ON o.id = f.equipment_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.started_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM rentals AS f
+JOIN equipment AS o ON o.id = f.equipment_id
+WHERE o.equipment_type_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.started_on &gt;= &#x27;2026-10-01&#x27; AND f.started_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN rentals AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM rentals AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM rentals AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM rentals WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO rentals
+    (id, equipment_id, client_id, started_on, rental_days, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE rentals SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM rentals WHERE id = 5;</code></pre></details><details id="practical-12"><summary>12. Салон красоты</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Записи на обслуживание N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» связан 1:N с «Услуги». Каждая строка «Записи на обслуживание» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE service_categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE services (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    service_code TEXT NOT NULL UNIQUE,
+    base_price_kopecks INTEGER NOT NULL CHECK(typeof(base_price_kopecks)=&#x27;integer&#x27; AND base_price_kopecks &gt;= 0),
+    category_id INTEGER NOT NULL REFERENCES service_categories(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE appointments (
+    id INTEGER PRIMARY KEY,
+    service_id INTEGER NOT NULL REFERENCES services(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    duration_minutes INTEGER NOT NULL CHECK(typeof(duration_minutes) = &#x27;integer&#x27; AND duration_minutes &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO service_categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO services (id, name, service_code, base_price_kopecks, category_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO appointments
+    (id, service_id, client_id, recorded_on, duration_minutes, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.duration_minutes, f.total_kopecks, f.status
+FROM appointments AS f
+JOIN services AS o ON o.id = f.service_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM appointments AS f
+JOIN services AS o ON o.id = f.service_id
+WHERE o.category_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN appointments AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM appointments AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM appointments AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM appointments WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO appointments
+    (id, service_id, client_id, recorded_on, duration_minutes, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE appointments SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM appointments WHERE id = 5;</code></pre></details><details id="practical-13"><summary>13. Доставка</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Районы 1:N Курьеры 1:N Заказы на доставку N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">districts</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">couriers</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">deliveries</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Районы» связан 1:N с «Курьеры». Каждая строка «Заказы на доставку» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE districts (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE couriers (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    staff_number TEXT NOT NULL UNIQUE,
+    district_id INTEGER NOT NULL REFERENCES districts(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE deliveries (
+    id INTEGER PRIMARY KEY,
+    courier_id INTEGER NOT NULL REFERENCES couriers(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    delivery_address TEXT NOT NULL,
+    parcels INTEGER NOT NULL CHECK(typeof(parcels) = &#x27;integer&#x27; AND parcels &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO districts VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO couriers (id, name, staff_number, district_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO deliveries
+    (id, courier_id, client_id, recorded_on, parcels, total_kopecks, status, delivery_address)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;, &#x27;Учебное значение&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.parcels, f.total_kopecks, f.status
+FROM deliveries AS f
+JOIN couriers AS o ON o.id = f.courier_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM deliveries AS f
+JOIN couriers AS o ON o.id = f.courier_id
+WHERE o.district_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN deliveries AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM deliveries AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM deliveries AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM deliveries WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO deliveries
+    (id, courier_id, client_id, recorded_on, parcels, total_kopecks, delivery_address)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;Учебное значение&#x27;);
+UPDATE deliveries SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM deliveries WHERE id = 5;</code></pre></details><details id="practical-14"><summary>14. Ремонт техники</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды техники 1:N Устройства 1:N Заявки на ремонт N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">device_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">devices</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">repairs</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды техники» связан 1:N с «Устройства». Каждая строка «Заявки на ремонт» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE device_types (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE devices (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    inventory_number TEXT NOT NULL UNIQUE,
+    model TEXT NOT NULL,
+    device_type_id INTEGER NOT NULL REFERENCES device_types(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE repairs (
+    id INTEGER PRIMARY KEY,
+    device_id INTEGER NOT NULL REFERENCES devices(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    requested_on TEXT NOT NULL,
+    fault_description TEXT NOT NULL,
+    labor_hours INTEGER NOT NULL CHECK(typeof(labor_hours) = &#x27;integer&#x27; AND labor_hours &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO device_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO devices (id, name, inventory_number, model, device_type_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Модель А&#x27;, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Модель А&#x27;, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO repairs
+    (id, device_id, client_id, requested_on, labor_hours, total_kopecks, status, fault_description)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;, &#x27;Учебное значение&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.requested_on, f.labor_hours, f.total_kopecks, f.status
+FROM repairs AS f
+JOIN devices AS o ON o.id = f.device_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.requested_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM repairs AS f
+JOIN devices AS o ON o.id = f.device_id
+WHERE o.device_type_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.requested_on &gt;= &#x27;2026-10-01&#x27; AND f.requested_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN repairs AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM repairs AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM repairs AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM repairs WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO repairs
+    (id, device_id, client_id, requested_on, labor_hours, total_kopecks, fault_description)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;Учебное значение&#x27;);
+UPDATE repairs SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM repairs WHERE id = 5;</code></pre></details><details id="practical-15"><summary>15. Фотостудия</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы залов 1:N Залы 1:N Бронирования N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">hall_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">halls</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы залов» связан 1:N с «Залы». Каждая строка «Бронирования» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE hall_types (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE halls (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    hall_code TEXT NOT NULL UNIQUE,
+    hourly_price_kopecks INTEGER NOT NULL CHECK(typeof(hourly_price_kopecks)=&#x27;integer&#x27; AND hourly_price_kopecks &gt;= 0),
+    hall_type_id INTEGER NOT NULL REFERENCES hall_types(id) ON DELETE RESTRICT
+);
+CREATE TABLE clients (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    client_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE bookings (
+    id INTEGER PRIMARY KEY,
+    hall_id INTEGER NOT NULL REFERENCES halls(id) ON DELETE RESTRICT,
+    client_id INTEGER NOT NULL REFERENCES clients(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    rental_hours INTEGER NOT NULL CHECK(typeof(rental_hours) = &#x27;integer&#x27; AND rental_hours &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO hall_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO halls (id, name, hall_code, hourly_price_kopecks, hall_type_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+INSERT INTO clients VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO bookings
+    (id, hall_id, client_id, recorded_on, rental_hours, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.rental_hours, f.total_kopecks, f.status
+FROM bookings AS f
+JOIN halls AS o ON o.id = f.hall_id
+JOIN clients AS u ON u.id = f.client_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM bookings AS f
+JOIN halls AS o ON o.id = f.hall_id
+WHERE o.hall_type_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM clients AS u
+JOIN bookings AS f ON f.client_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM clients AS u
+WHERE NOT EXISTS (SELECT 1 FROM bookings AS f WHERE f.client_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM bookings AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM bookings WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO bookings
+    (id, hall_id, client_id, recorded_on, rental_hours, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE bookings SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM bookings WHERE id = 5;</code></pre></details><details id="practical-16"><summary>Типография — примерный вариант 2</summary><span class="badge">Дополнено ИИ</span><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории продукции 1:N Виды продукции 1:N Заказы на печать N:1 Заказчики"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">print_products</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">customers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">print_orders</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории продукции» связан 1:N с «Виды продукции». Каждая строка «Заказы на печать» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+
+-- 1. Справочник, объект, участник и события
+CREATE TABLE categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+CREATE TABLE print_products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    product_code TEXT NOT NULL UNIQUE,
+    base_price_kopecks INTEGER NOT NULL CHECK(typeof(base_price_kopecks)=&#x27;integer&#x27; AND base_price_kopecks &gt;= 0),
+    category_id INTEGER NOT NULL REFERENCES categories(id) ON DELETE RESTRICT
+);
+CREATE TABLE customers (
+    id INTEGER PRIMARY KEY,
+    full_name TEXT NOT NULL,
+    customer_code TEXT NOT NULL UNIQUE,
+    phone TEXT
+);
+CREATE TABLE print_orders (
+    id INTEGER PRIMARY KEY,
+    print_product_id INTEGER NOT NULL REFERENCES print_products(id) ON DELETE RESTRICT,
+    customer_id INTEGER NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
+    recorded_on TEXT NOT NULL,
+    copies INTEGER NOT NULL CHECK(typeof(copies) = &#x27;integer&#x27; AND copies &gt; 0),
+    total_kopecks INTEGER NOT NULL CHECK(typeof(total_kopecks) = &#x27;integer&#x27; AND total_kopecks &gt;= 0),
+    status TEXT NOT NULL DEFAULT &#x27;planned&#x27;
+        CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
+);
+
+INSERT INTO categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO print_products (id, name, product_code, base_price_kopecks, category_id) VALUES
+(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 5000, 1),
+(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 5000, 2);
+INSERT INTO customers VALUES
+    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
+    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
+    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+
+INSERT INTO print_orders
+    (id, print_product_id, customer_id, recorded_on, copies, total_kopecks, status)
+VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
+       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
+       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
+       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+
+-- 2. Список с названиями и датой от новых к старым
+SELECT f.id, o.name AS object_name, u.full_name,
+       f.recorded_on, f.copies, f.total_kopecks, f.status
+FROM print_orders AS f
+JOIN print_products AS o ON o.id = f.print_product_id
+JOIN customers AS u ON u.id = f.customer_id
+ORDER BY f.recorded_on DESC, f.id DESC;
+
+-- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+SELECT f.*
+FROM print_orders AS f
+JOIN print_products AS o ON o.id = f.print_product_id
+WHERE o.category_id = 1 AND f.status = &#x27;completed&#x27; AND f.total_kopecks &gt; 0
+  AND f.recorded_on &gt;= &#x27;2026-10-01&#x27; AND f.recorded_on &lt; &#x27;2026-11-01&#x27;
+ORDER BY f.id;
+
+-- 4. Участники с двумя и более завершёнными событиями
+SELECT u.id, u.full_name, COUNT(*) AS event_count, SUM(f.total_kopecks) AS amount_kopecks
+FROM customers AS u
+JOIN print_orders AS f ON f.customer_id = u.id
+WHERE f.status = &#x27;completed&#x27;
+GROUP BY u.id, u.full_name
+HAVING COUNT(*) &gt;= 2
+ORDER BY u.id;
+
+-- 5. Участники без событий любого статуса
+SELECT u.id, u.full_name
+FROM customers AS u
+WHERE NOT EXISTS (SELECT 1 FROM print_orders AS f WHERE f.customer_id = u.id)
+ORDER BY u.id;
+
+-- 6. Выше среднего среди завершённых по всем группам
+SELECT f.id, f.total_kopecks
+FROM print_orders AS f
+WHERE f.status = &#x27;completed&#x27;
+  AND f.total_kopecks &gt; (SELECT AVG(total_kopecks) FROM print_orders WHERE status = &#x27;completed&#x27;)
+ORDER BY f.id;
+
+-- 7. Успешная транзакция оформления
+BEGIN;
+INSERT INTO print_orders
+    (id, print_product_id, customer_id, recorded_on, copies, total_kopecks)
+VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE print_orders SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+COMMIT;
+SELECT id, status FROM print_orders WHERE id = 5;</code></pre></details><h2 id="cases">Ситуационные задачи</h2><p>Номера соответствуют перечню «Экзамен.pdf». Три задачи примерного PDF повторяются в основном перечне: <a href="#situation-14">каскад</a>, <a href="#situation-10">студенты и курсы</a>, <a href="#situation-27">транзакция</a>.</p><details id="situation-01"><summary>1. Продажи книг и ошибочные ключи</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В магазине один покупатель оформляет много продаж, каждая продажа содержит несколько книг, а книга встречается в разных продажах. ФИО покупателей могут совпадать. Изучите ошибочную схему на рисунке: найдите нарушения связей и выбора внешнего ключа, предложите исправленную реляционную структуру.</p><p><strong>Схема.</strong> Buyers 1:N Sales 1:N SaleItems; Books 1:N SaleItems.</p><p>ФИО может совпадать, поэтому связываем продажи по buyer_id. Убираем ссылки Sales.book_id и Books.sale_id. Пара (sale_id,book_id) допускает продажу книги в разных чеках и исключает повтор позиции в одном чеке. В примере Иванов с id 1 купил две разные книги.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Buyers(buyer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Sales(sale_id INTEGER PRIMARY KEY, buyer_id INTEGER NOT NULL REFERENCES Buyers);
+CREATE TABLE Books(book_id INTEGER PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE SaleItems(sale_id INTEGER NOT NULL REFERENCES Sales, book_id INTEGER NOT NULL REFERENCES Books, quantity INTEGER NOT NULL CHECK(quantity&gt;0), PRIMARY KEY(sale_id,book_id));
+INSERT INTO Buyers VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Иванов&#x27;);
+INSERT INTO Sales VALUES (101,1),(102,2);
+INSERT INTO Books VALUES (10,&#x27;SQL&#x27;),(11,&#x27;ER&#x27;);
+INSERT INTO SaleItems VALUES (101,10,2),(101,11,1),(102,10,1);
+SELECT sale_id,title,quantity FROM SaleItems JOIN Books USING(book_id) WHERE sale_id=101 ORDER BY book_id;</code></pre></details><details id="situation-02"><summary>2. Перепутанные уровни</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> На рисунке показаны три фрагмента, но подписи уровней моделей перепутаны. Определите правильное название для каждого фрагмента А, Б и В и укажите признаки, по которым выполнена классификация.</p><p><strong>Схема.</strong> А: покупатель оформляет заказ; Б: Buyers 1:N Orders; В: DDL и индекс.</p><p>А концептуальная: сущности и смысл связи. Б логическая: таблицы и PK/FK. В физическая: SQL-типы и индекс. Ниже реализация того же отношения в SQLite.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Buyers(buyer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY, buyer_id INTEGER NOT NULL REFERENCES Buyers);
+CREATE INDEX idx_name ON Buyers(full_name);
+INSERT INTO Buyers VALUES (1,&#x27;Иванов&#x27;);
+INSERT INTO Orders VALUES (101,1);
+SELECT order_id,full_name FROM Orders JOIN Buyers USING(buyer_id);</code></pre></details><details id="situation-03"><summary>3. Перепутанные модели данных</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Подписи под схемами А, Б и В перепутаны. Установите, где изображены иерархическая, сетевая и реляционная модели, и объясните различие. В Б линии обозначают навигационные связи между записями, а не внешние ключи SQL.</p><p><strong>Схема.</strong> А: Организация → Отдел → Сотрудник; Б: два родителя → общая запись; В: Departments 1:N Employees.</p><p>А — иерархическая модель, Б — сетевая со связями навигации, В — реляционная. SQL реализует фрагмент В; для первых двух ответ основан на структуре рисунка.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Departments(dept_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE Employees(emp_id INTEGER PRIMARY KEY, dept_id INTEGER NOT NULL REFERENCES Departments, name TEXT NOT NULL);
+INSERT INTO Departments VALUES (1,&#x27;Склад&#x27;);
+INSERT INTO Employees VALUES (1,1,&#x27;Анна&#x27;),(2,1,&#x27;Иван&#x27;);
+SELECT e.name,d.name FROM Employees e JOIN Departments d USING(dept_id) ORDER BY e.emp_id;</code></pre></details><details id="situation-04"><summary>4. Пропавшие ссылки на покупателя</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> На рисунке приведены Customers и Orders. Каждый заказ обязан принадлежать существующему покупателю. Найдите проблемные строки. Как восстановить ссылочную целостность и предотвратить повторение ошибки, если удалять историю заказов нельзя?</p><p><strong>Схема.</strong> Customers 1:N Orders; Orders.customer_id обязателен.</p><p>Проблемы у заказов 102 и 103: отсутствует родитель 9, а NULL запрещён по смыслу. На демоданных предположим, что первичные документы подтвердили покупателей 2 и 3. В реальной задаче соответствие нужно установить до переноса. После миграции история остаётся, удаление связанного покупателя ограничено.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Customers(customer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE LegacyOrders(order_id INTEGER PRIMARY KEY, customer_id INTEGER);
+INSERT INTO Customers VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Петров&#x27;),(3,&#x27;Сидорова&#x27;);
+INSERT INTO LegacyOrders VALUES (101,1),(102,9),(103,NULL);
+SELECT o.order_id FROM LegacyOrders o LEFT JOIN Customers c USING(customer_id) WHERE c.customer_id IS NULL ORDER BY o.order_id;
+BEGIN;
+UPDATE LegacyOrders SET customer_id=2 WHERE order_id=102;
+UPDATE LegacyOrders SET customer_id=3 WHERE order_id=103;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES Customers ON DELETE RESTRICT);
+INSERT INTO Orders SELECT order_id,customer_id FROM LegacyOrders;
+DROP TABLE LegacyOrders;
+COMMIT;
+SELECT * FROM Orders ORDER BY order_id;</code></pre></details><details id="situation-05"><summary>5. Списки в заказе</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В таблице Orders список товаров и соответствующих количеств записан в одной строке. Нарушение какой нормальной формы здесь есть? Предложите структуру, в которой каждая позиция хранится отдельно; ФИО клиента и названия товаров не должны дублироваться в заказах.</p><p><strong>Схема.</strong> Customers 1:N Orders 1:N OrderItems; Products 1:N OrderItems.</p><p>Два списка в одной строке — нарушение учебного правила 1НФ. Для заказа 101 создаём позиции (10,2) и (11,1), для 102 — (11,3). ФИО и названия товаров читаем из справочников.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Customers(customer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Products(product_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES Customers);
+CREATE TABLE OrderItems(order_id INTEGER NOT NULL REFERENCES Orders, product_id INTEGER NOT NULL REFERENCES Products, quantity INTEGER NOT NULL CHECK(quantity&gt;0), PRIMARY KEY(order_id,product_id));
+INSERT INTO Customers VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Петров&#x27;);
+INSERT INTO Products VALUES (10,&#x27;Клавиатура&#x27;),(11,&#x27;Мышь&#x27;);
+INSERT INTO Orders VALUES (101,1),(102,2);
+INSERT INTO OrderItems VALUES (101,10,2),(101,11,1),(102,11,3);
+SELECT order_id,full_name,name,quantity FROM Orders JOIN Customers USING(customer_id) JOIN OrderItems USING(order_id) JOIN Products USING(product_id) ORDER BY order_id,product_id;</code></pre></details><details id="situation-06"><summary>6. Частичная зависимость</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Для таблицы OrderItems задан ключ (order_id, product_id). Название товара зависит только от product_id. Определите нарушение и выполните декомпозицию до 2НФ, сохранив сведения о количестве.</p><p><strong>Схема.</strong> Products(product_id PK, product_name) 1:N OrderItems(order_id,product_id,quantity).</p><p>product_id → product_name — зависимость от части ключа. Выносим название в Products, количество сохраняем в позиции. JOIN возвращает три исходные позиции без повторного хранения названий.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Products(product_id INTEGER PRIMARY KEY, product_name TEXT NOT NULL);
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY);
+CREATE TABLE OrderItems(order_id INTEGER NOT NULL REFERENCES Orders, product_id INTEGER NOT NULL REFERENCES Products, quantity INTEGER NOT NULL CHECK(quantity&gt;0), PRIMARY KEY(order_id,product_id));
+INSERT INTO Products VALUES (10,&#x27;Клавиатура&#x27;),(11,&#x27;Мышь&#x27;);
+INSERT INTO Orders VALUES (101),(102);
+INSERT INTO OrderItems VALUES (101,10,2),(102,10,1),(101,11,1);
+SELECT order_id,product_id,product_name,quantity FROM OrderItems JOIN Products USING(product_id) ORDER BY order_id,product_id;</code></pre></details><details id="situation-07"><summary>7. Транзитивная зависимость</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В таблице Employees department_id определяет department_name, а employee_id определяет department_id. Какую нормальную форму нарушает схема при единственном потенциальном ключе employee_id? Исправьте структуру и объясните аномалию обновления.</p><p><strong>Схема.</strong> Departments(department_id PK,department_name) 1:N Employees(employee_id PK,department_id FK).</p><p>employee_id определяет department_id, а department_id определяет department_name. Это нарушение 3НФ по условию. Переименование отдела теперь выполняется один раз и видно у обоих сотрудников.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Departments(department_id INTEGER PRIMARY KEY, department_name TEXT NOT NULL);
+CREATE TABLE Employees(employee_id INTEGER PRIMARY KEY, employee_name TEXT NOT NULL, department_id INTEGER NOT NULL REFERENCES Departments);
+INSERT INTO Departments VALUES (10,&#x27;Склад&#x27;);
+INSERT INTO Employees VALUES (1,&#x27;Иванов&#x27;,10),(2,&#x27;Петров&#x27;,10);
+UPDATE Departments SET department_name=&#x27;Главный склад&#x27; WHERE department_id=10;
+SELECT employee_id,department_name FROM Employees JOIN Departments USING(department_id) ORDER BY employee_id;</code></pre></details><details id="situation-08"><summary>8. ISBN и цена в копейках</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Нужно хранить обязательную положительную цену книги с точностью до копеек и обязательный уникальный ISBN. В приведённом DDL есть ошибки. Найдите их и запишите исправленные определения проблемных столбцов.</p><p><strong>Схема.</strong> Books(book_id PK,isbn AK,title,price_kopecks).</p><p>Для обязательного ISBN нужны NOT NULL и UNIQUE. Цена хранится в целых копейках, 1099 означает 10 рублей 99 копеек. Проверяем целый тип хранения и положительность. DEFAULT 0 противоречит требованию.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Books(book_id INTEGER PRIMARY KEY, isbn TEXT NOT NULL UNIQUE, title TEXT NOT NULL, price_kopecks INTEGER NOT NULL CHECK(typeof(price_kopecks)=&#x27;integer&#x27; AND price_kopecks&gt;0));
+INSERT INTO Books VALUES (1,&#x27;9780000000001&#x27;,&#x27;SQL&#x27;,1099);
+SELECT isbn,printf(&#x27;%d.%02d&#x27;,price_kopecks/100,price_kopecks%100) AS price FROM Books;</code></pre></details><details id="situation-09"><summary>9. Число заказов у всех покупателей</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> По двум таблицам нужно вывести всех покупателей и число их заказов, включая покупателей без заказов. На рисунке дан ошибочный запрос. Объясните ошибки, исправьте запрос и укажите результат для данных на рисунке.</p><p><strong>Схема.</strong> Customers 1:N Orders; счётчик считает ключ заказа.</p><p>INNER JOIN теряет покупателя 3. COUNT(*) после LEFT JOIN считает строку с NULL справа. COUNT(o.order_id) заменяет его и возвращает соответственно 2, 1, 0.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Customers(customer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES Customers);
+INSERT INTO Customers VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Петров&#x27;),(3,&#x27;Сидорова&#x27;);
+INSERT INTO Orders VALUES (101,1),(102,1),(103,2);
+SELECT c.customer_id, COUNT(o.order_id) AS orders FROM Customers c LEFT JOIN Orders o USING(customer_id) GROUP BY c.customer_id ORDER BY c.customer_id;</code></pre></details><details id="situation-10"><summary>10. Ключи записей студентов</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> По фрагменту таблиц восстановите первичные и внешние ключи, мощности связей и ограничения. Один студент может записаться на несколько курсов, курс имеет нескольких студентов, повторная запись того же студента на тот же курс запрещена. Для Enrollments покажите определение ключа и ссылок на SQL.</p><p><strong>Схема.</strong> Students 1:N Enrollments N:1 Courses; Students M:N Courses.</p><p>Два обязательных FK обеспечивают существование обеих сторон. Составной PK запрещает ещё одну пару (1,10), но допускает (1,11) и (2,10). Запрос выводит пары идентификаторов из рисунка: (1, 10), (1, 11), (2, 10). О первичных и внешних ключах см. лекцию 1–2, слайды 26–27.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Students(student_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Courses(course_id INTEGER PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE Enrollments(student_id INTEGER NOT NULL REFERENCES Students, course_id INTEGER NOT NULL REFERENCES Courses, PRIMARY KEY(student_id,course_id));
+INSERT INTO Students VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Петров&#x27;);
+INSERT INTO Courses VALUES (10,&#x27;SQL&#x27;),(11,&#x27;Python&#x27;);
+INSERT INTO Enrollments VALUES (1,10),(1,11),(2,10);
+SELECT student_id,course_id FROM Enrollments ORDER BY student_id,course_id;</code></pre></details><details id="situation-11"><summary>11. Повтор книги в одной продаже</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Одна книга может встретиться в разных продажах, но в одной продаже должна быть только одна строка для каждой книги; количество хранится в этой строке. На рисунке показаны позиции и выбранный ключ. Почему ключ неверен? Какие строки нарушают правило и как его обеспечить?</p><p><strong>Схема.</strong> Sales 1:N SaleItems N:1 Books; PK(sale_id,book_id).</p><p>Ключ book_id запрещает повтор книги даже в разных продажах. Первая и третья строки нарушают правило для пары (101,10). В примере считаем обе строки действительными поступлениями количества и суммируем. Если одна была ошибочным дублем ввода, её нужно сверить с первичными данными.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Sales(sale_id INTEGER PRIMARY KEY);
+CREATE TABLE Books(book_id INTEGER PRIMARY KEY);
+CREATE TABLE SaleItems(sale_id INTEGER NOT NULL REFERENCES Sales, book_id INTEGER NOT NULL REFERENCES Books, quantity INTEGER NOT NULL CHECK(quantity&gt;0), PRIMARY KEY(sale_id,book_id));
+INSERT INTO Sales VALUES (101),(102);
+INSERT INTO Books VALUES (10);
+WITH legacy(sale_id,book_id,quantity) AS (VALUES (101,10,2),(102,10,1),(101,10,1))
+INSERT INTO SaleItems SELECT sale_id,book_id,SUM(quantity) FROM legacy GROUP BY sale_id,book_id;
+SELECT * FROM SaleItems ORDER BY sale_id,book_id;</code></pre></details><details id="situation-12"><summary>12. Внешний ключ на стороне многих</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Один отдел содержит много сотрудников, каждый сотрудник относится к одному обязательному отделу. На схеме внешний ключ размещён в Departments.employee_id. Объясните, почему схема не отражает правило, и предложите исправление.</p><p><strong>Схема.</strong> Departments 1:N Employees; Employees.department_id NOT NULL FK.</p><p>Один employee_id в отделе показывает только одного сотрудника. Размещаем department_id у сотрудника: теперь два сотрудника могут относиться к одному существующему отделу.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Departments(department_id INTEGER PRIMARY KEY, department_name TEXT NOT NULL);
+CREATE TABLE Employees(employee_id INTEGER PRIMARY KEY, employee_name TEXT NOT NULL, department_id INTEGER NOT NULL REFERENCES Departments);
+INSERT INTO Departments VALUES (1,&#x27;Склад&#x27;);
+INSERT INTO Employees VALUES (1,&#x27;Иванов&#x27;,1),(2,&#x27;Петров&#x27;,1);
+SELECT department_name,COUNT(employee_id) FROM Departments LEFT JOIN Employees USING(department_id) GROUP BY department_id;</code></pre></details><details id="situation-13"><summary>13. Несколько курсов на студента</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Студент может изучать несколько курсов, каждый курс посещают разные студенты. На рисунке каждому студенту назначен только один course_id. Что теряется в таком решении? Восстановите связь и запретите повторное зачисление на один курс.</p><p><strong>Схема.</strong> Students 1:N Enrollments N:1 Courses.</p><p>Один course_id в Students ограничивает студента одним курсом. Переносим ссылки в Enrollments с ключом по паре. При переносе реальной базы прежний course_id превращается в первую запись для каждого студента.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Students(student_id INTEGER PRIMARY KEY);
+CREATE TABLE Courses(course_id INTEGER PRIMARY KEY);
+CREATE TABLE Enrollments(student_id INTEGER NOT NULL REFERENCES Students, course_id INTEGER NOT NULL REFERENCES Courses, PRIMARY KEY(student_id,course_id));
+INSERT INTO Students VALUES (1),(2);
+INSERT INTO Courses VALUES (10),(11);
+INSERT INTO Enrollments VALUES (1,10),(1,11),(2,10);
+SELECT student_id,COUNT(*) FROM Enrollments GROUP BY student_id ORDER BY student_id;</code></pre></details><details id="situation-14"><summary>14. Каскад и сохранение истории</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Историю продаж нельзя терять при удалении карточки покупателя. На рисунке заданы каскадные действия. Что произойдёт при DELETE FROM Buyers WHERE buyer_id=1? Как изменить схему и организовать прекращение работы с покупателем?</p><p><strong>Схема.</strong> Buyers 1:N Sales 1:N SaleItems. В целевой схеме связь от Sales к Buyers использует RESTRICT.</p><p>При включённых FK удаление покупателя 1 удалит его продажи и их позиции. Скрипт показывает исчезновение строк, откатывает удаление и переносит данные в схему с ограничением RESTRICT. Чтобы прекратить работу, покупателя помечают как неактивного (is_active = 0). Триггеры запрещают новую продажу для неактивного покупателя и перенос существующей продажи на него. Продажи, сделанные до деактивации, остаются в истории. О назначении триггеров см. лекцию 1–2, слайд 22.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Buyers(buyer_id INTEGER PRIMARY KEY, is_active INTEGER NOT NULL DEFAULT 1 CHECK(is_active IN (0,1)));
+CREATE TABLE Sales(sale_id INTEGER PRIMARY KEY, buyer_id INTEGER NOT NULL REFERENCES Buyers ON DELETE CASCADE);
+CREATE TABLE SaleItems(item_id INTEGER PRIMARY KEY, sale_id INTEGER NOT NULL REFERENCES Sales ON DELETE CASCADE);
+INSERT INTO Buyers(buyer_id) VALUES (1);
+INSERT INTO Sales VALUES (101,1);
+INSERT INTO SaleItems VALUES (1001,101);
+BEGIN;
+DELETE FROM Buyers WHERE buyer_id=1;
+SELECT (SELECT COUNT(*) FROM Buyers),(SELECT COUNT(*) FROM Sales),(SELECT COUNT(*) FROM SaleItems);
+ROLLBACK;
+BEGIN;
+CREATE TABLE SalesNew(sale_id INTEGER PRIMARY KEY, buyer_id INTEGER NOT NULL REFERENCES Buyers ON DELETE RESTRICT);
+CREATE TABLE SaleItemsNew(item_id INTEGER PRIMARY KEY, sale_id INTEGER NOT NULL REFERENCES SalesNew ON DELETE CASCADE);
+INSERT INTO SalesNew SELECT sale_id,buyer_id FROM Sales;
+INSERT INTO SaleItemsNew SELECT item_id,sale_id FROM SaleItems;
+DROP TABLE SaleItems;
+DROP TABLE Sales;
+ALTER TABLE SalesNew RENAME TO Sales;
+ALTER TABLE SaleItemsNew RENAME TO SaleItems;
+CREATE TRIGGER sales_require_active_buyer_on_insert
+BEFORE INSERT ON Sales
+WHEN EXISTS (
+  SELECT 1 FROM Buyers WHERE buyer_id = NEW.buyer_id AND is_active = 0
+)
+BEGIN
+  SELECT RAISE(ABORT, &#x27;Покупатель неактивен&#x27;);
+END;
+CREATE TRIGGER sales_require_active_buyer_on_reassignment
+BEFORE UPDATE OF buyer_id ON Sales
+WHEN NEW.buyer_id IS NOT OLD.buyer_id
+  AND EXISTS (
+    SELECT 1 FROM Buyers WHERE buyer_id = NEW.buyer_id AND is_active = 0
+  )
+BEGIN
+  SELECT RAISE(ABORT, &#x27;Покупатель неактивен&#x27;);
+END;
+UPDATE Buyers SET is_active=0 WHERE buyer_id=1;
+COMMIT;
+SELECT buyer_id,is_active,sale_id,item_id FROM Buyers JOIN Sales USING(buyer_id) JOIN SaleItems USING(sale_id);</code></pre></details><details id="situation-15"><summary>15. Индекс и физическая независимость</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Администратор добавил индекс idx_sales_date по столбцу sold_on, но сохранил таблицы, столбцы и запрос приложения. Какой вид независимости данных иллюстрирует изменение? Гарантирует ли индекс порядок SELECT и ускорение каждого запроса?</p><p><strong>Схема.</strong> Sales(sale_id PK,sold_on); idx_sales_date(sold_on).</p><p>Это физическая независимость данных: логическая схема и запрос чтения сохраняются, а возможный способ доступа меняется. Индекс не гарантирует ни порядок строк, ни ускорение каждого запроса. Выбор плана зависит от данных и оптимизатора, порядок задаёт ORDER BY. В SQLite пример использует дату как текст ISO.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Sales(sale_id INTEGER PRIMARY KEY, sold_on TEXT NOT NULL);
+INSERT INTO Sales VALUES (1,&#x27;2025-12-31&#x27;),(2,&#x27;2026-01-01&#x27;),(3,&#x27;2026-01-02&#x27;);
+CREATE INDEX idx_sales_date ON Sales(sold_on);
+EXPLAIN QUERY PLAN SELECT sale_id,sold_on FROM Sales WHERE sold_on&gt;=&#x27;2026-01-01&#x27;;
+SELECT sale_id,sold_on FROM Sales WHERE sold_on&gt;=&#x27;2026-01-01&#x27; ORDER BY sold_on,sale_id;</code></pre></details><details id="situation-16"><summary>16. Прежний SELECT после разделения таблицы</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Приложение использует SELECT buyer_id, full_name, city FROM Buyers. Проектировщик разделил сведения на BuyersCore и BuyerAddresses. Что нужно предусмотреть, чтобы прежний запрос продолжал работать, и какое условие предотвращает размножение строк?</p><p><strong>Схема.</strong> BuyersCore 1:0..1 BuyerAddresses; VIEW Buyers.</p><p>Представление возвращает прежние имена. PK/FK в адресах даёт максимум один адрес. LEFT JOIN оставляет покупателя без адреса. Для прежних операций записи совместимость проверяется отдельно.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE BuyersCore(buyer_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE BuyerAddresses(buyer_id INTEGER PRIMARY KEY REFERENCES BuyersCore, city TEXT NOT NULL);
+CREATE VIEW Buyers AS SELECT c.buyer_id,c.full_name,a.city FROM BuyersCore c LEFT JOIN BuyerAddresses a USING(buyer_id);
+INSERT INTO BuyersCore VALUES (1,&#x27;Иванов&#x27;),(2,&#x27;Петров&#x27;);
+INSERT INTO BuyerAddresses VALUES (1,&#x27;Москва&#x27;);
+SELECT buyer_id,full_name,city FROM Buyers ORDER BY buyer_id;</code></pre></details><details id="situation-17"><summary>17. Один действующий пропуск</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Каждому сотруднику разрешён не более чем один действующий пропуск, каждый пропуск относится к одному сотруднику. В Passes есть обязательный внешний ключ employee_id, но нет UNIQUE. Почему схема допускает нарушение и какое ограничение нужно добавить?</p><p><strong>Схема.</strong> Employees 1:N Passes; активных строк на сотрудника 0..1.</p><p>FK допускает повтор employee_id. Если храним только текущие пропуска, хватит UNIQUE(employee_id). При истории ставим уникальный частичный индекс, который ограничивает только active=1. Две строки из рисунка не могут быть одновременно действующими.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Employees(employee_id INTEGER PRIMARY KEY, full_name TEXT NOT NULL);
+CREATE TABLE Passes(pass_id INTEGER PRIMARY KEY, employee_id INTEGER NOT NULL REFERENCES Employees, active INTEGER NOT NULL CHECK(active IN (0,1)));
+CREATE UNIQUE INDEX one_active_pass ON Passes(employee_id) WHERE active=1;
+INSERT INTO Employees VALUES (10,&#x27;Иванов&#x27;);
+INSERT INTO Passes VALUES (1,10,0),(2,10,1);
+SELECT pass_id FROM Passes WHERE employee_id=10 AND active=1;</code></pre></details><details id="situation-18"><summary>18. NULL внутри CHECK</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Для позиции задан quantity INTEGER CHECK(quantity &gt; 0). СУБД отклонила -1, но приняла NULL. Почему это произошло? Как запретить отсутствующее количество и проверить уже сохранённые строки?</p><p><strong>Схема.</strong> LegacyItems → Items(id PK, quantity NOT NULL CHECK).</p><p>CHECK отклоняет ложное условие, но NULL даёт неизвестный результат. Ищем NULL и неположительные значения до переноса. В демоданных значение позиции 2 установлено по условно подтверждённому документу.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE LegacyItems(id INTEGER PRIMARY KEY, quantity INTEGER CHECK(quantity&gt;0));
+INSERT INTO LegacyItems VALUES (1,2),(2,NULL);
+SELECT id FROM LegacyItems WHERE quantity IS NULL OR quantity&lt;=0;
+CREATE TABLE Items(id INTEGER PRIMARY KEY, quantity INTEGER NOT NULL CHECK(typeof(quantity)=&#x27;integer&#x27; AND quantity&gt;0));
+BEGIN;
+UPDATE LegacyItems SET quantity=1 WHERE id=2;
+INSERT INTO Items SELECT id,quantity FROM LegacyItems;
+DROP TABLE LegacyItems;
+COMMIT;
+SELECT * FROM Items ORDER BY id;</code></pre></details><details id="situation-19"><summary>19. DEFAULT и проверка статуса</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В Orders столбец status объявлен TEXT DEFAULT &#x27;new&#x27;. Пользователь вставил status=&#x27;donee&#x27;, и строка сохранилась. Почему DEFAULT не защитил данные? Допустимы только new и closed, значение обязательно.</p><p><strong>Схема.</strong> Orders(order_id PK,status NOT NULL DEFAULT &#x27;new&#x27; CHECK списка).</p><p>DEFAULT применяется, когда столбец не указан. CHECK ограничивает набор, а NOT NULL запрещает пропуск. Для уже сохранённой опечатки сначала устанавливают фактический статус, затем переносят строки в таблицу с ограничением.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE LegacyOrders(order_id INTEGER PRIMARY KEY, status TEXT DEFAULT &#x27;new&#x27;);
+INSERT INTO LegacyOrders VALUES (101,&#x27;donee&#x27;);
+SELECT order_id FROM LegacyOrders WHERE status IS NULL OR status NOT IN (&#x27;new&#x27;,&#x27;closed&#x27;);
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY, status TEXT NOT NULL DEFAULT &#x27;new&#x27; CHECK(status IN (&#x27;new&#x27;,&#x27;closed&#x27;)));
+BEGIN;
+UPDATE LegacyOrders SET status=&#x27;closed&#x27; WHERE order_id=101 AND status=&#x27;donee&#x27;;
+INSERT INTO Orders SELECT order_id,status FROM LegacyOrders;
+DROP TABLE LegacyOrders;
+COMMIT;
+INSERT INTO Orders(order_id) VALUES (102);
+SELECT * FROM Orders ORDER BY order_id;</code></pre></details><details id="situation-20"><summary>20. Сумма строго больше 1000</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Нужно вывести покупателей, у которых сумма заказов строго больше 1000. На рисунке дан неверный запрос. Исправьте его и укажите результат по исходным данным.</p><p><strong>Схема.</strong> Sales(sale_id PK,buyer_id,amount); группы по покупателю.</p><p>WHERE не фильтрует агрегат группы. HAVING оставляет покупателя 1 с 1200, покупатель 2 с ровно 1000 не проходит.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Sales(sale_id INTEGER PRIMARY KEY,buyer_id INTEGER NOT NULL,amount INTEGER NOT NULL);
+INSERT INTO Sales VALUES (101,1,600),(102,1,600),(103,2,1000);
+SELECT buyer_id,SUM(amount) AS total FROM Sales GROUP BY buyer_id HAVING SUM(amount)&gt;1000 ORDER BY buyer_id;</code></pre></details><details id="situation-21"><summary>21. Сравнение телефона с NULL</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Нужно найти покупателей, у которых не указан телефон. На рисунке приведён запрос WHERE phone = NULL. Почему он не возвращает нужную строку? Исправьте запрос и различите NULL и пустую строку.</p><p><strong>Схема.</strong> Buyers(buyer_id PK,phone nullable).</p><p>Сравнение <code>phone = NULL</code> даёт неизвестный результат, а <code>WHERE</code> пропускает только строки, для которых условие истинно. Чтобы найти отсутствующий телефон, используйте <code>phone IS NULL</code>: это покупатель 2. Пустая строка — отдельное значение. Условие <code>phone = &#x27;&#x27;</code> возвращает покупателя 3. Если нужны обе строки, соедините условия через <code>OR</code>.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Buyers(buyer_id INTEGER PRIMARY KEY, phone TEXT);
+INSERT INTO Buyers VALUES (1,&#x27;+79990000001&#x27;),(2,NULL),(3,&#x27;&#x27;);
+SELECT buyer_id FROM Buyers WHERE phone IS NULL;
+SELECT buyer_id FROM Buyers WHERE phone=&#x27;&#x27;;
+SELECT buyer_id FROM Buyers WHERE phone IS NULL OR phone=&#x27;&#x27; ORDER BY buyer_id;</code></pre></details><details id="situation-22"><summary>22. Две книги с равной ценой</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Программа показывает две самые дорогие книги через ORDER BY price DESC LIMIT 2. Две книги имеют равную цену, и их порядок меняется. Как получить воспроизводимый результат? Укажите последовательность book_id для данных на рисунке.</p><p><strong>Схема.</strong> Books(book_id PK,title,price).</p><p>Добавляем уникальный второй критерий. При price DESC, book_id ASC результат 1, затем 2.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Books(book_id INTEGER PRIMARY KEY,title TEXT NOT NULL,price INTEGER NOT NULL);
+INSERT INTO Books VALUES (1,&#x27;SQL&#x27;,900),(2,&#x27;ER&#x27;,900),(3,&#x27;HTML&#x27;,500);
+SELECT book_id FROM Books ORDER BY price DESC,book_id ASC LIMIT 2;</code></pre></details><details id="situation-23"><summary>23. Сохранение повторных регистраций</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Есть два списка email участников мероприятий. Нужно получить общий список всех регистраций с сохранением повторов. На рисунке используется UNION. Какой оператор нужен и сколько строк даст каждый из двух вариантов?</p><p><strong>Схема.</strong> EventA(email), EventB(email); один выходной столбец.</p><p>UNION возвращает 3 адреса, а UNION ALL возвращает 4 регистрации. Адрес b встречается дважды во втором результате.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE EventA(email TEXT NOT NULL);
+CREATE TABLE EventB(email TEXT NOT NULL);
+INSERT INTO EventA VALUES (&#x27;a@x.ru&#x27;),(&#x27;b@x.ru&#x27;);
+INSERT INTO EventB VALUES (&#x27;b@x.ru&#x27;),(&#x27;c@x.ru&#x27;);
+SELECT email FROM EventA UNION SELECT email FROM EventB ORDER BY email;
+SELECT email FROM EventA UNION ALL SELECT email FROM EventB ORDER BY email;</code></pre></details><details id="situation-24"><summary>24. Обновление одного заказа</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В базе данных SQLite таблица Orders содержит заказы с идентификаторами 101, 102 и 103. Все заказы имеют статус &#x27;new&#x27;. Сотрудник хотел изменить статус только заказа №101 на &#x27;closed&#x27;, но выполнил команду <code>UPDATE Orders SET status = &#x27;closed&#x27;;</code>. В результате статус изменился у всех заказов. Объясните причину ошибки и исправьте команду. Предложите способ проверить существование заказа перед обновлением. Объясните, что произойдёт при попытке обновить заказ №999, которого нет в таблице.</p><p><strong>Схема.</strong> Orders(order_id PK,status).</p><p>Без WHERE изменились все заказы. Сначала проверяем строку 101, затем ограничиваем UPDATE её ключом. Отсутствующий заказ 999 не изменит ни одной строки, что показывает changes().</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY,status TEXT NOT NULL);
+INSERT INTO Orders VALUES (101,&#x27;new&#x27;),(102,&#x27;new&#x27;),(103,&#x27;new&#x27;);
+SELECT order_id,status FROM Orders WHERE order_id=101;
+UPDATE Orders SET status=&#x27;closed&#x27; WHERE order_id=101;
+SELECT * FROM Orders ORDER BY order_id;
+UPDATE Orders SET status=&#x27;closed&#x27; WHERE order_id=999;
+SELECT changes() AS affected_rows;</code></pre></details><details id="situation-25"><summary>25. Повторяемый отчёт по приёмам</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Сотрудники каждый день выполняют один и тот же запрос, соединяющий приёмы, врачей и пациентов. Копирование запроса приводит к ошибкам. Предложите объект базы данных для сохранения такого запроса. Объясните, как получать из него данные в нужном порядке.</p><p><strong>Схема.</strong> Doctors 1:N Visits N:1 Patients; VIEW VisitReport.</p><p>Представление хранит определение SELECT. Оно показывает актуальные данные. Порядок задают во внешнем запросе, здесь по дате и идентификатору.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Doctors(doctor_id INTEGER PRIMARY KEY,full_name TEXT NOT NULL);
+CREATE TABLE Patients(patient_id INTEGER PRIMARY KEY,full_name TEXT NOT NULL);
+CREATE TABLE Visits(visit_id INTEGER PRIMARY KEY,doctor_id INTEGER NOT NULL REFERENCES Doctors,patient_id INTEGER NOT NULL REFERENCES Patients,seen_on TEXT NOT NULL);
+INSERT INTO Doctors VALUES (1,&#x27;Доктор А&#x27;);
+INSERT INTO Patients VALUES (1,&#x27;Пациент А&#x27;);
+INSERT INTO Visits VALUES (1,1,1,&#x27;2026-10-01&#x27;),(2,1,1,&#x27;2026-10-02&#x27;);
+CREATE VIEW VisitReport AS SELECT v.visit_id,v.seen_on,d.full_name AS doctor,p.full_name AS patient FROM Visits v JOIN Doctors d USING(doctor_id) JOIN Patients p USING(patient_id);
+SELECT * FROM VisitReport ORDER BY seen_on DESC,visit_id DESC;</code></pre></details><details id="situation-26"><summary>26. Поиск заказов по дате</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В таблице накопилось много заказов. Пользователи часто ищут их по дате, и выборка стала выполняться медленнее. Задание: предложите объект для ускорения поиска по дате. Объясните, как его создание может повлиять на добавление и изменение записей.</p><p><strong>Схема.</strong> Orders(order_id PK,ordered_on); индекс по ordered_on.</p><p>Индекс может сократить работу при фильтрации, но занимает место и обслуживается при записи. Проверяем план и сортируем результат явно. На крошечном наборе полезность индекса по скорости не измерить.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY,ordered_on TEXT NOT NULL);
+INSERT INTO Orders VALUES (1,&#x27;2026-10-01&#x27;),(2,&#x27;2026-10-02&#x27;);
+CREATE INDEX idx_orders_date ON Orders(ordered_on);
+EXPLAIN QUERY PLAN SELECT order_id FROM Orders WHERE ordered_on=&#x27;2026-10-02&#x27;;
+SELECT order_id FROM Orders WHERE ordered_on=&#x27;2026-10-02&#x27; ORDER BY order_id;</code></pre></details><details id="situation-27"><summary>27. Пара действий в транзакции</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В SQLite выполняются два связанных действия: добавление заказа и изменение его статуса. После первого действия обнаружена ошибка, а изменения ещё не зафиксированы. Объясните, как выполнить действия в одной транзакции. Назовите команды для начала, подтверждения и отмены изменений.</p><p><strong>Схема.</strong> Orders(order_id PK,status NOT NULL CHECK).</p><p>BEGIN начинает транзакцию. При обнаруженной ошибке после INSERT выполняем ROLLBACK. Отдельная успешная попытка добавляет заказ и меняет его статус, после чего COMMIT фиксирует оба изменения.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY,status TEXT NOT NULL CHECK(status IN (&#x27;planned&#x27;,&#x27;completed&#x27;)));
+BEGIN;
+INSERT INTO Orders VALUES (101,&#x27;planned&#x27;);
+ROLLBACK;
+SELECT COUNT(*) FROM Orders WHERE order_id=101;
+BEGIN;
+INSERT INTO Orders VALUES (101,&#x27;planned&#x27;);
+UPDATE Orders SET status=&#x27;completed&#x27; WHERE order_id=101 AND status=&#x27;planned&#x27;;
+COMMIT;
+SELECT * FROM Orders WHERE order_id=101;</code></pre></details><details id="situation-28"><summary>28. Ошибочный статус complete</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> В таблице заказов используются статусы planned, completed и canceled. Оператор ввёл значение complete, и заказ не попал в отчёт. Предложите способ ограничить допустимые статусы и объясните, как исправить ошибочную запись.</p><p><strong>Схема.</strong> Orders(order_id PK,status NOT NULL CHECK).</p><p>Сначала подтверждаем, что конкретная запись была завершена. Исправляем опечатку в целевой строке и переносим данные в таблицу с проверкой. Остальные неизвестные значения требуют отдельной сверки.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE LegacyOrders(order_id INTEGER PRIMARY KEY,status TEXT);
+INSERT INTO LegacyOrders VALUES (101,&#x27;complete&#x27;),(102,&#x27;planned&#x27;);
+SELECT order_id,status FROM LegacyOrders WHERE status IS NULL OR status NOT IN (&#x27;planned&#x27;,&#x27;completed&#x27;,&#x27;canceled&#x27;);
+BEGIN;
+UPDATE LegacyOrders SET status=&#x27;completed&#x27; WHERE order_id=101 AND status=&#x27;complete&#x27;;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY,status TEXT NOT NULL CHECK(status IN (&#x27;planned&#x27;,&#x27;completed&#x27;,&#x27;canceled&#x27;)));
+INSERT INTO Orders SELECT order_id,status FROM LegacyOrders;
+DROP TABLE LegacyOrders;
+COMMIT;
+SELECT order_id FROM Orders WHERE status=&#x27;completed&#x27;;</code></pre></details><details id="situation-29"><summary>29. Интервал за октябрь 2026</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Даты заказов хранятся текстом в формате YYYY-MM-DD. Нужно вывести заказы за октябрь 2026 года. Укажите нижнюю включительную и верхнюю исключительную границы периода. Объясните, какие заказы попадут в результат.</p><p><strong>Схема.</strong> Orders(order_id PK,ordered_on TEXT в формате YYYY-MM-DD).</p><p>Нижняя граница 2026-10-01 включительно, верхняя 2026-11-01 исключительно. В примере входят оба крайних дня октября, сентябрь и ноябрь исключаются.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Orders(order_id INTEGER PRIMARY KEY,ordered_on TEXT NOT NULL);
+INSERT INTO Orders VALUES (1,&#x27;2026-09-30&#x27;),(2,&#x27;2026-10-01&#x27;),(3,&#x27;2026-10-31&#x27;),(4,&#x27;2026-11-01&#x27;);
+SELECT order_id,ordered_on FROM Orders WHERE ordered_on&gt;=&#x27;2026-10-01&#x27; AND ordered_on&lt;&#x27;2026-11-01&#x27; ORDER BY ordered_on,order_id;</code></pre></details><details id="situation-30"><summary>30. Тип для телефона</summary><span class="badge">Дополнено ИИ</span><p><strong>Условие.</strong> Разработчик выбрал целочисленный тип для телефона. Оказалось, что номера могут содержать знак «+» и начинаться с нуля. Выберите подходящий тип данных и объясните свой выбор.</p><p><strong>Схема.</strong> Contacts(contact_id PK,phone TEXT).</p><p>Номер — строковое обозначение. TEXT сохраняет плюс и ведущие нули. Если в старой базе эти символы уже потеряны при числовом хранении, одного приведения к тексту недостаточно, нужен исходный источник.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+CREATE TABLE Contacts(contact_id INTEGER PRIMARY KEY, phone TEXT NOT NULL);
+INSERT INTO Contacts VALUES (1,&#x27;+79990000001&#x27;),(2,&#x27;0123456789&#x27;);
+SELECT contact_id,phone,typeof(phone) FROM Contacts ORDER BY contact_id;</code></pre></details><nav class="topic-pager" aria-label="Перейти между темами"><a class="button previous" href="topic-08.html"><span aria-hidden="true">←</span> Предыдущая тема</a></nav>
+</main>
+</div>
+</div>
+<div class="backdrop" id="nav-backdrop" hidden aria-hidden="true"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
