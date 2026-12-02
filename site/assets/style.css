@@ -339,3 +339,88 @@ legend { font-weight: 690; padding-inline: var(--s1) }
   .page-exam-questions .exam-card { padding: var(--s3) }
 }
 .page-exam-questions.exam-bulk-change .exam-full::details-content { transition: none }
+
+/* Task briefs and situational figures on topic-09 and practice. */
+.task-brief {
+  margin-block: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.task-brief > :first-child { margin-top: 0 }
+.task-brief > :last-child { margin-bottom: 0 }
+.case-figure {
+  margin-block: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--canvas);
+}
+.case-figure-title { margin: 0 0 var(--s2) }
+.case-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s3);
+  align-items: start;
+}
+.case-table-card, .case-snippet {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  padding: var(--s2) var(--s3);
+  background: var(--paper);
+}
+.case-table-title, .case-snippet-title {
+  margin: 0 0 var(--s1);
+  font-size: .85rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+.case-snippet code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .86rem;
+  line-height: 1.48;
+}
+.case-figure .practice-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: .45rem;
+  max-width: 100%;
+}
+.case-figure .practice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+  text-align: start;
+}
+.case-figure .practice-table :is(th, td) {
+  padding: .28rem .5rem;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+}
+.case-figure .practice-table th {
+  color: var(--accent-strong);
+  background: var(--soft);
+  font-weight: 650;
+}
+.case-figure .practice-table tbody tr:last-child td { border-block-end: 0 }
+.case-null { color: var(--muted); font: italic .83rem var(--mono) }
+.case-assignment {
+  margin-block: var(--s3);
+  padding-inline-start: var(--s3);
+  border-inline-start: 3px solid var(--accent);
+}
+.case-assignment > :first-child { margin-top: 0 }
+.case-assignment > :last-child { margin-bottom: 0 }
+.case-answer {
+  margin-block: var(--s3);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--good);
+  border-radius: var(--radius);
+  background: var(--good-soft);
+}
+.case-answer > :first-child { margin-top: 0 }
+.case-answer > :last-child { margin-bottom: 0 }

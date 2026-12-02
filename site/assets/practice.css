@@ -25,7 +25,9 @@ main.practice-main { width: min(100%, var(--measure)); }
   width: 100%; min-height: 44px; font: inherit; color: var(--ink);
   background-color: var(--canvas); border: 1px solid var(--border); border-radius: .48rem; padding: .4rem;
 }
-#practice-task-list { display: grid; gap: .4rem; max-height: 24rem; overflow-y: auto; padding: .28rem; scrollbar-width: thin; }
+#practice-task-list, #practice-case-list { display: grid; gap: .4rem; max-height: 24rem; overflow-y: auto; padding: .28rem; scrollbar-width: thin; }
+.practice-prompt { white-space: pre-line; }
+.case-answer-panel { margin-block: var(--s3); }
 .practice-task-button {
   display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; text-align: left;
   gap: .24rem .44rem; width: 100%; font-size: .86rem; padding: .45rem .54rem; text-wrap: pretty;
@@ -87,8 +89,8 @@ main.practice-main { width: min(100%, var(--measure)); }
 }
 @media (max-width: 950px) {
   .practice-workspace { grid-template-columns: 1fr; }
-  .practice-filter { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #practice-task-list { max-height: 13rem; }
+  .practice-filter { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #practice-task-list, #practice-case-list { max-height: 13rem; }
 }
 @media (max-width: 460px) {
   .practice-filter { grid-template-columns: 1fr 1fr; }

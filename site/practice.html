@@ -16,23 +16,25 @@
 <main class="practice-main" id="content" tabindex="-1">
   <header class="practice-head">
     <h1>Тренажёр практики</h1>
-    <p>Выполняйте SQL на учебных данных, исправляйте типичные ошибки и повторяйте вопросы по карточкам.</p>
+    <p>Выполняйте практические задания в SQLite, исправляйте ошибки в запросах и тренируйте устные ответы на ситуационные задачи и вопросы билета.</p>
     <p class="muted" id="practice-engine" role="status">Запускается локальный SQLite…</p>
   </header>
   <div class="practice-modes" role="group" aria-label="Режим тренажёра">
-    <button type="button" data-practice-mode="solve" aria-pressed="true">Решать</button>
+    <button type="button" data-practice-mode="solve" aria-pressed="true">Практика (SQL)</button>
     <button type="button" data-practice-mode="debug" aria-pressed="false">Найди ошибку</button>
-    <button type="button" data-practice-mode="cards" aria-pressed="false">Карточки</button>
+    <button type="button" data-practice-mode="cases" aria-pressed="false">Ситуационные (устно)</button>
+    <button type="button" data-practice-mode="cards" aria-pressed="false">Карточки вопросов</button>
   </div>
-  <section class="practice-meter" aria-label="Прогресс задач">
-    <p aria-live="polite">Решено <strong id="practice-count">0 из 50</strong> · С подсказкой <strong id="practice-assisted">0</strong></p>
-    <progress id="practice-progress" value="0" max="50" aria-label="Освоение задач"></progress>
+  <section class="practice-meter" id="practice-meter" aria-label="Прогресс задач">
+    <p aria-live="polite" id="practice-meter-text">Решено <strong id="practice-count">0 из 124</strong> · С подсказкой <strong id="practice-assisted">0</strong></p>
+    <progress id="practice-progress" value="0" max="124" aria-label="Освоение задач"></progress>
   </section>
   <div id="practice-start-error" class="practice-result" role="alert" hidden></div>
   <div class="practice-workspace" id="practice-workspace" aria-busy="true">
     <aside class="practice-catalog" aria-label="Каталог задач">
       <h2>Задачи</h2>
       <div class="practice-filter">
+        <label id="filter-variant-wrap">Вариант <select id="filter-variant"><option value="">Все варианты</option></select></label>
         <label>Тема <select id="filter-topic"><option value="">Все темы</option></select></label>
         <label>Сложность <select id="filter-difficulty"><option value="">Любая</option></select></label>
         <label>Статус <select id="filter-status"><option value="">Любой</option><option value="new">Не решена</option><option value="solved">Решена</option><option value="assisted">Решена с подсказкой</option></select></label>
@@ -46,7 +48,7 @@
         <div><h2 id="practice-task-title" tabindex="-1"></h2><p class="muted" id="practice-meta"></p></div>
         <span class="practice-status" id="practice-status"></span>
       </div>
-      <p id="practice-prompt"></p>
+      <p id="practice-prompt" class="practice-prompt"></p>
       <p class="practice-provenance"><span class="badge">Дополнено ИИ</span><span id="practice-source"></span></p>
       <p id="practice-note" hidden><span class="badge badge-discrepancy">В лекции так, в учебниках иначе</span> <span id="practice-note-text"></span></p>
       <details class="practice-schema" open>
@@ -72,6 +74,56 @@
       </section>
     </section>
   </div>
+  <div class="practice-workspace" id="practice-cases" hidden>
+    <aside class="practice-catalog" aria-label="Каталог ситуационных задач">
+      <h2>Ситуации 1–30</h2>
+      <div class="practice-filter">
+        <label>Тема <select id="filter-case-topic"><option value="">Все темы</option></select></label>
+        <label>Статус <select id="filter-case-status"><option value="">Любой</option><option value="new">Не пройдена</option><option value="known">Знаю</option><option value="unknown">Повторить</option></select></label>
+      </div>
+      <div class="practice-actions">
+        <button type="button" id="case-random">Случайная задача</button>
+      </div>
+      <p class="muted" id="case-filter-count" role="status"></p>
+      <p class="muted" id="case-empty" hidden>Нет задач по выбранным фильтрам.</p>
+      <div id="practice-case-list"></div>
+    </aside>
+    <section id="practice-case-card" class="practice-task" aria-labelledby="case-title" hidden>
+      <div class="practice-task-head">
+        <div><h2 id="case-title" tabindex="-1"></h2><p class="muted" id="case-meta"></p></div>
+        <span class="practice-status" id="case-status"></span>
+      </div>
+      <p><strong>Условие.</strong> <span id="case-condition"></span></p>
+      <div class="case-figure" id="case-figure-wrap">
+        <p class="case-figure-title"><strong id="case-figure-title"></strong></p>
+        <div id="case-figure"></div>
+      </div>
+      <div class="case-assignment">
+        <p><strong>Задание (ответьте устно).</strong></p>
+        <ul id="case-assignment"></ul>
+      </div>
+      <div class="practice-actions">
+        <button type="button" id="case-show" class="primary" aria-expanded="false" aria-controls="case-answer-box">Показать устный ответ</button>
+        <button type="button" id="case-next">Случайная следующая</button>
+      </div>
+      <div id="case-answer-box" class="case-answer-panel" hidden>
+        <div class="case-answer">
+          <p><strong>Устный ответ.</strong> <span id="case-oral-answer"></span></p>
+          <p id="case-note" hidden><span class="badge badge-discrepancy">В лекции так, в учебниках иначе</span> <span id="case-note-text"></span></p>
+          <p><strong>Целевая схема / ориентир.</strong> <span id="case-target"></span></p>
+        </div>
+        <details class="practice-schema">
+          <summary>Учебный пример SQLite</summary>
+          <div id="case-sql"></div>
+          <p class="practice-provenance"><span class="badge">Дополнено ИИ</span> <a id="case-source-link" href="topic-09.html#cases">Открыть в теме 09</a></p>
+        </details>
+      </div>
+      <div class="practice-actions">
+        <button type="button" id="case-known" disabled>Знаю</button>
+        <button type="button" id="case-unknown" disabled>Не знаю, повторить</button>
+      </div>
+    </section>
+  </div>
   <section id="practice-flashcards" class="practice-flashcards" hidden>
     <h2>Карточки экзамена</h2>
     <p class="muted">Карточки с отметкой «Не знаю» будут выпадать чаще.</p>
@@ -94,6 +146,7 @@
 <script src="assets/app.js"></script>
 <script src="assets/sqljs/sql-asm.js"></script>
 <script src="assets/tasks.js"></script>
+<script src="assets/practice-situations.js"></script>
 <script src="assets/practice-cards.js"></script>
 <script src="assets/practice-engine.js"></script>
 <script src="assets/practice.js"></script>
