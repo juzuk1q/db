@@ -16,17 +16,17 @@
 <main class="practice-main" id="content" tabindex="-1">
   <header class="practice-head">
     <h1>Тренажёр практики</h1>
-    <p>Выполняйте практические задания в SQLite, исправляйте ошибки в запросах и тренируйте устные ответы на ситуационные задачи и вопросы билета.</p>
+    <p><strong>На экзамене — 15 практических вариантов.</strong> Здесь они разбиты на небольшие SQL-упражнения для тренировки, поэтому упражнений больше. Выполнять их все не обязательно. <a href="topic-09.html#practical-01">Открыть экзаменационные варианты целиком</a>.</p><p>Также здесь можно исправлять ошибки в запросах и тренировать устные ответы.</p>
     <p class="muted" id="practice-engine" role="status">Запускается локальный SQLite…</p>
   </header>
   <div class="practice-modes" role="group" aria-label="Режим тренажёра">
-    <button type="button" data-practice-mode="solve" aria-pressed="true">Практика (SQL)</button>
+    <button type="button" data-practice-mode="solve" aria-pressed="true">SQL-упражнения</button>
     <button type="button" data-practice-mode="debug" aria-pressed="false">Найди ошибку</button>
     <button type="button" data-practice-mode="cases" aria-pressed="false">Ситуационные (устно)</button>
     <button type="button" data-practice-mode="cards" aria-pressed="false">Карточки вопросов</button>
   </div>
   <section class="practice-meter" id="practice-meter" aria-label="Прогресс задач">
-    <p aria-live="polite" id="practice-meter-text">Решено <strong id="practice-count">0 из 124</strong> · С подсказкой <strong id="practice-assisted">0</strong></p>
+    <p aria-live="polite" id="practice-meter-text">Решено упражнений <strong id="practice-count">0</strong> · С подсказкой <strong id="practice-assisted">0</strong></p>
     <progress id="practice-progress" value="0" max="124" aria-label="Освоение задач"></progress>
   </section>
   <div id="practice-start-error" class="practice-result" role="alert" hidden></div>

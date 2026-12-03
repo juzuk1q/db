@@ -109,14 +109,15 @@
       bar.max = cards.length;
       return;
     }
-    const independent = tasks.filter(task => status(task.id) === 'solved').length;
-    const assisted = tasks.filter(task => status(task.id) === 'assisted').length;
+    const modeTasks = tasks.filter(task => task.mode === mode);
+    const independent = modeTasks.filter(task => status(task.id) === 'solved').length;
+    const assisted = modeTasks.filter(task => status(task.id) === 'assisted').length;
     meterText.replaceChildren(
-      'Решено ', node('strong', (independent + assisted) + ' из ' + tasks.length),
+      'Решено упражнений ', node('strong', (independent + assisted) + ' из ' + modeTasks.length),
       ' · С подсказкой ', node('strong', String(assisted))
     );
     bar.value = independent + assisted;
-    bar.max = tasks.length;
+    bar.max = modeTasks.length;
   }
 
   function renderList() {
