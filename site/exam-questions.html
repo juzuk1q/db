@@ -210,15 +210,80 @@
 (() => {
   const page = document.querySelector('.page-exam-questions');
   const controls = Array.from(page.querySelectorAll('[data-exam-choice]'));
+  const cards = Array.from(page.querySelectorAll('.exam-card'));
   const answers = Array.from(page.querySelectorAll('.exam-full'));
   const preferenceKey = 'opbd-exam-mode';
+  const notesKey = 'opbd-exam-notes-v1';
   const validModes = new Set(controls.map(button => button.dataset.examChoice));
+
+  function readNotes() {
+    try {
+      const parsed = JSON.parse(safe.get(notesKey) || '{}');
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  const notes = readNotes();
+
+  for (const card of cards) {
+    const id = card.id;
+    const box = document.createElement('div');
+    box.className = 'exam-practice';
+
+    const input = document.createElement('textarea');
+    input.rows = 3;
+    input.placeholder = 'Напиши своими словами, что помнишь по этому вопросу…';
+    input.setAttribute('aria-label', 'Твой ответ на вопрос ' + id);
+    input.value = typeof notes[id] === 'string' ? notes[id] : '';
+    input.addEventListener('input', () => {
+      if (input.value) notes[id] = input.value;
+      else delete notes[id];
+      safe.set(notesKey, JSON.stringify(notes));
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'exam-practice-actions';
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = 'Сверить с ответом';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+      const shown = card.classList.toggle('is-revealed');
+      toggle.setAttribute('aria-expanded', String(shown));
+      toggle.textContent = shown ? 'Скрыть ответ' : 'Сверить с ответом';
+    });
+
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.textContent = 'Очистить';
+    clear.addEventListener('click', () => {
+      input.value = '';
+      delete notes[id];
+      safe.set(notesKey, JSON.stringify(notes));
+      input.focus();
+    });
+
+    actions.append(toggle, clear);
+    box.append(input, actions);
+    card.querySelector('.exam-question').after(box);
+  }
 
   function showMode(mode) {
     page.classList.add('exam-bulk-change');
     page.dataset.examMode = mode;
     for (const button of controls) {
       button.setAttribute('aria-pressed', String(button.dataset.examChoice === mode));
+    }
+    for (const card of cards) {
+      card.classList.remove('is-revealed');
+      const toggle = card.querySelector('.exam-practice-actions button');
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.textContent = 'Сверить с ответом';
+      }
     }
     for (const answer of answers) answer.open = mode === 'full';
     requestAnimationFrame(() => {

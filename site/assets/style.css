@@ -332,9 +332,25 @@ legend { font-weight: 690; padding-inline: var(--s1) }
 .page-exam-questions .exam-short-provenance { margin-block: var(--s2) }
 .page-exam-questions .exam-full { background: var(--canvas); margin-block-end: 0 }
 .page-exam-questions .exam-full > summary { min-height: 44px; font-size: .93rem }
-.page-exam-questions[data-exam-mode="questions"] .exam-short,
-.page-exam-questions[data-exam-mode="questions"] .exam-full,
-.page-exam-questions[data-exam-mode="full"] .exam-short { display: none }
+.page-exam-questions[data-exam-mode="questions"] .exam-card:not(.is-revealed) .exam-short,
+.page-exam-questions[data-exam-mode="questions"] .exam-card:not(.is-revealed) .exam-full,
+.page-exam-questions[data-exam-mode="full"] .exam-short,
+.page-exam-questions:not([data-exam-mode="questions"]) .exam-practice { display: none }
+.exam-practice { margin-block: var(--s3) var(--s2) }
+.exam-practice textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: .62rem .8rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: .6rem;
+  resize: vertical;
+}
+.exam-practice textarea::placeholder { color: var(--muted) }
+.exam-practice-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s2) }
 @media (max-width: 530px) {
   .page-exam-questions .exam-card { padding: var(--s3) }
 }
