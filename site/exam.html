@@ -344,9 +344,9 @@ SELECT order_id,ordered_on FROM Orders WHERE ordered_on&gt;=&#x27;2026-10-01&#x2
 0991234567     (начинается с ведущего нуля)</code></div></div><div class="case-assignment"><p><strong>Задание.</strong></p><ul><li>Выберите подходящий тип данных для хранения телефона.</li><li>Объясните свой выбор.</li></ul></div><details><summary>Показать ответ и решение</summary><div class="case-answer"><p><strong>Устный ответ.</strong> Для телефона нужно выбрать текстовый тип TEXT (или VARCHAR), потому что телефон — это строковое обозначение, а не число для вычислений. Целочисленный тип INTEGER отбросит ведущие нули (099 станет 99) и не сохранит знак «+» или разделители. Если в старой таблице числа уже потеряли ведущие нули и плюс, простое преобразование типа их не вернёт — нужно восстановить номера из исходного источника.</p><p><strong>Целевая схема / ориентир.</strong> Contacts(contact_id INTEGER PRIMARY KEY, phone TEXT).</p></div><p class="muted">Ниже — учебная проверка в SQLite:</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 CREATE TABLE Contacts(contact_id INTEGER PRIMARY KEY, phone TEXT NOT NULL);
 INSERT INTO Contacts VALUES (1,&#x27;+79990000001&#x27;),(2,&#x27;0123456789&#x27;);
-SELECT contact_id,phone,typeof(phone) FROM Contacts ORDER BY contact_id;</code></pre></details></details></section><section id="practical" hidden><h2>Практические задания</h2><p>Варианты 1–15 из экзаменационного списка. Решение можно написать и выполнить прямо здесь.</p><p id="variants-progress"></p><details id="practical-01" class="assignment-item"><summary>1. Платные приёмы<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-01"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта платных приёмов пациентов.</p><ul><li>Создайте таблицы «Отделения», «Врачи», «Пациенты» и «Приёмы».</li><li>Для врача предусмотрите ФИО, уникальный табельный номер, специальность и отделение; для пациента  — ФИО, уникальный номер карты и телефон.</li><li>В приёмах храните сведения о враче, пациенте, дате, длительности, стоимости и статусе.</li><li>Выведите список приёмов с ФИО врачей и пациентов, отсортированный по дате от новых к старым.</li><li>Найдите проведённые платные приёмы выбранного отделения за октябрь 2026 года.</li><li>Для пациентов, посетивших не менее двух проведённых приёмов, определите количество приёмов и их общую стоимость.</li><li>Найдите пациентов без записей на приём и проведённые приёмы стоимостью выше средней среди проведённых.</li><li>Выполните транзакцию оформления нового приёма с изменением его статуса с «запланирован» на «проведён».</li></ul></div><div class="exam-editor"><label for="draft-1"><strong>Напиши решение SQL</strong></label><textarea id="draft-1" data-draft="1" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="1">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-1" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Отделения 1:N Врачи 1:N Приёмы N:1 Пациенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">departments</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">doctors</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">patients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">visits</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Отделения» связан 1:N с «Врачи». Каждая строка «Приёмы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT contact_id,phone,typeof(phone) FROM Contacts ORDER BY contact_id;</code></pre></details></details></section><section id="practical" hidden><h2>Практические задания</h2><p>Варианты 1–15 из экзаменационного списка. Решение можно написать и выполнить прямо здесь.</p><p id="variants-progress"></p><details id="practical-01" class="assignment-item"><summary>1. Платные приёмы<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-01"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта платных приёмов пациентов.</p><ul><li>Создайте таблицы «Отделения», «Врачи», «Пациенты» и «Приёмы».</li><li>Для врача предусмотрите ФИО, уникальный табельный номер, специальность и отделение; для пациента  — ФИО, уникальный номер карты и телефон.</li><li>В приёмах храните сведения о враче, пациенте, дате, длительности, стоимости и статусе.</li><li>Выведите список приёмов с ФИО врачей и пациентов, отсортированный по дате от новых к старым.</li><li>Найдите проведённые платные приёмы выбранного отделения за октябрь 2026 года.</li><li>Для пациентов, посетивших не менее двух проведённых приёмов, определите количество приёмов и их общую стоимость.</li><li>Найдите пациентов без записей на приём и проведённые приёмы стоимостью выше средней среди проведённых.</li><li>Выполните транзакцию оформления нового приёма с изменением его статуса с «запланирован» на «проведён».</li></ul></div><div class="exam-editor"><label for="draft-1"><strong>Напиши решение SQL</strong></label><textarea id="draft-1" data-draft="1" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="1">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-1" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Отделения 1:N Врачи 1:N Приёмы N:1 Пациенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">departments</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">doctors</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">patients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">visits</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Отделения» (3 записи) связан 1:N с «Врачи» (5 записей). В «Пациенты» 5 записей, в «Приёмы» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE departments (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -375,21 +375,34 @@ CREATE TABLE visits (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;performed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO departments VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO departments VALUES
+    (1, &#x27;Терапия&#x27;),
+    (2, &#x27;Хирургия&#x27;),
+    (3, &#x27;Кардиология&#x27;);
+
 INSERT INTO doctors (id, name, staff_number, specialty, department_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Терапевт&#x27;, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Терапевт&#x27;, 2);
+    (1, &#x27;Соколов А.В.&#x27;, &#x27;O01&#x27;, &#x27;Терапевт&#x27;, 1),
+    (2, &#x27;Морозова Е.И.&#x27;, &#x27;O02&#x27;, &#x27;Терапевт&#x27;, 1),
+    (3, &#x27;Волков Д.С.&#x27;, &#x27;O03&#x27;, &#x27;Терапевт&#x27;, 2),
+    (4, &#x27;Лебедева О.П.&#x27;, &#x27;O04&#x27;, &#x27;Терапевт&#x27;, 2),
+    (5, &#x27;Козлов И.Н.&#x27;, &#x27;O05&#x27;, &#x27;Терапевт&#x27;, 3);
+
 INSERT INTO patients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO visits
     (id, doctor_id, patient_id, recorded_on, duration_minutes, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;performed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;performed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;performed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;performed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;performed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;performed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;performed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -399,7 +412,7 @@ JOIN doctors AS o ON o.id = f.doctor_id
 JOIN patients AS u ON u.id = f.patient_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM visits AS f
 JOIN doctors AS o ON o.id = f.doctor_id
@@ -433,12 +446,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO visits
     (id, doctor_id, patient_id, recorded_on, duration_minutes, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE visits SET status = &#x27;performed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE visits SET status = &#x27;performed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM visits WHERE id = 5;</code></pre></details></details><details id="practical-02" class="assignment-item"><summary>2. Запись на курсы<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-02"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта записи студентов на курсы.</p><ul><li>Создайте таблицы «Направления», «Курсы», «Студенты» и «Записи на обучение».</li><li>Для курса предусмотрите название, уникальный код, направление и базовую цену; для студента — ФИО, уникальный номер студенческого билета и телефон.</li><li>В записях на обучение храните курс, студента, дату записи, количество учебных часов, фактическую стоимость и статус.</li><li>Выведите список записей с названиями курсов и ФИО студентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые платные записи на обучение выбранного направления за октябрь 2026 года.</li><li>Для студентов, имеющих не менее двух завершённых записей, определите их количество и общую стоимость обучения.</li><li>Найдите студентов без записей на курсы и завершённые записи стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления записи на курс с последующим изменением её статуса на «обучение завершено».</li></ul></div><div class="exam-editor"><label for="draft-2"><strong>Напиши решение SQL</strong></label><textarea id="draft-2" data-draft="2" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="2">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-2" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления 1:N Курсы 1:N Записи на обучение N:1 Студенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">tracks</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">courses</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">students</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">enrollments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления» связан 1:N с «Курсы». Каждая строка «Записи на обучение» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM visits WHERE id = 7;</code></pre></details></details><details id="practical-02" class="assignment-item"><summary>2. Запись на курсы<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-02"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта записи студентов на курсы.</p><ul><li>Создайте таблицы «Направления», «Курсы», «Студенты» и «Записи на обучение».</li><li>Для курса предусмотрите название, уникальный код, направление и базовую цену; для студента — ФИО, уникальный номер студенческого билета и телефон.</li><li>В записях на обучение храните курс, студента, дату записи, количество учебных часов, фактическую стоимость и статус.</li><li>Выведите список записей с названиями курсов и ФИО студентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые платные записи на обучение выбранного направления за октябрь 2026 года.</li><li>Для студентов, имеющих не менее двух завершённых записей, определите их количество и общую стоимость обучения.</li><li>Найдите студентов без записей на курсы и завершённые записи стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления записи на курс с последующим изменением её статуса на «обучение завершено».</li></ul></div><div class="exam-editor"><label for="draft-2"><strong>Напиши решение SQL</strong></label><textarea id="draft-2" data-draft="2" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="2">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-2" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления 1:N Курсы 1:N Записи на обучение N:1 Студенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">tracks</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">courses</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">students</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">enrollments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления» (3 записи) связан 1:N с «Курсы» (5 записей). В «Студенты» 5 записей, в «Записи на обучение» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE tracks (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -467,21 +480,34 @@ CREATE TABLE enrollments (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;finished&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO tracks VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO tracks VALUES
+    (1, &#x27;Программирование&#x27;),
+    (2, &#x27;Дизайн&#x27;),
+    (3, &#x27;Аналитика&#x27;);
+
 INSERT INTO courses (id, name, course_code, base_price_kopecks, track_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Основы SQL&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Python с нуля&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Веб-дизайн&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Сетки и цвет&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Анализ данных&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO students VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO enrollments
     (id, course_id, student_id, recorded_on, study_hours, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;finished&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;finished&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;finished&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;finished&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;finished&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;finished&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;finished&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -491,7 +517,7 @@ JOIN courses AS o ON o.id = f.course_id
 JOIN students AS u ON u.id = f.student_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM enrollments AS f
 JOIN courses AS o ON o.id = f.course_id
@@ -525,12 +551,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO enrollments
     (id, course_id, student_id, recorded_on, study_hours, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE enrollments SET status = &#x27;finished&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE enrollments SET status = &#x27;finished&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM enrollments WHERE id = 5;</code></pre></details></details><details id="practical-03" class="assignment-item"><summary>3. Выдача книг<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-03"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта выдачи и возврата книг.</p><ul><li>Создайте таблицы «Жанры», «Экземпляры книг», «Читатели» и «Выдачи».</li><li>Для экземпляра книги предусмотрите название, автора, уникальный инвентарный номер и жанр; для читателя  — ФИО, уникальный номер читательского билета и телефон.</li><li>В выдачах храните экземпляр книги, читателя, дату выдачи, срок в днях, начисленный штраф и статус.</li><li>Выведите список выдач с названиями книг и ФИО читателей, отсортированный по дате от новых к старым.</li><li>Найдите выдачи книг выбранного жанра за октябрь 2026 года, по которым книги возвращены и начислен положительный штраф.</li><li>Для читателей, имеющих не менее двух завершённых выдач, определите количество таких выдач и общую сумму штрафов.</li><li>Найдите читателей без выдач и завершённые выдачи со штрафом выше среднего среди завершённых.</li><li>Выполните транзакцию добавления выдачи книги с последующим изменением статуса, моделирующим её возврат.</li></ul></div><div class="exam-editor"><label for="draft-3"><strong>Напиши решение SQL</strong></label><textarea id="draft-3" data-draft="3" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="3">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-3" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Экземпляры книг 1:N Выдачи N:1 Читатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">book_copies</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">readers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">loans</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» связан 1:N с «Экземпляры книг». Каждая строка «Выдачи» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM enrollments WHERE id = 7;</code></pre></details></details><details id="practical-03" class="assignment-item"><summary>3. Выдача книг<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-03"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта выдачи и возврата книг.</p><ul><li>Создайте таблицы «Жанры», «Экземпляры книг», «Читатели» и «Выдачи».</li><li>Для экземпляра книги предусмотрите название, автора, уникальный инвентарный номер и жанр; для читателя  — ФИО, уникальный номер читательского билета и телефон.</li><li>В выдачах храните экземпляр книги, читателя, дату выдачи, срок в днях, начисленный штраф и статус.</li><li>Выведите список выдач с названиями книг и ФИО читателей, отсортированный по дате от новых к старым.</li><li>Найдите выдачи книг выбранного жанра за октябрь 2026 года, по которым книги возвращены и начислен положительный штраф.</li><li>Для читателей, имеющих не менее двух завершённых выдач, определите количество таких выдач и общую сумму штрафов.</li><li>Найдите читателей без выдач и завершённые выдачи со штрафом выше среднего среди завершённых.</li><li>Выполните транзакцию добавления выдачи книги с последующим изменением статуса, моделирующим её возврат.</li></ul></div><div class="exam-editor"><label for="draft-3"><strong>Напиши решение SQL</strong></label><textarea id="draft-3" data-draft="3" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="3">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-3" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Экземпляры книг 1:N Выдачи N:1 Читатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">book_copies</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">readers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">loans</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» (3 записи) связан 1:N с «Экземпляры книг» (5 записей). В «Читатели» 5 записей, в «Выдачи» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE genres (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -559,21 +585,34 @@ CREATE TABLE loans (
         CHECK(status IN (&#x27;issued&#x27;, &#x27;returned&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO genres VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO genres VALUES
+    (1, &#x27;Учебники&#x27;),
+    (2, &#x27;Проза&#x27;),
+    (3, &#x27;Фантастика&#x27;);
+
 INSERT INTO book_copies (id, name, inventory_number, author, genre_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Автор&#x27;, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Автор&#x27;, 2);
+    (1, &#x27;Базы данных&#x27;, &#x27;O01&#x27;, &#x27;Автор&#x27;, 1),
+    (2, &#x27;Алгоритмы&#x27;, &#x27;O02&#x27;, &#x27;Автор&#x27;, 1),
+    (3, &#x27;Тихий берег&#x27;, &#x27;O03&#x27;, &#x27;Автор&#x27;, 2),
+    (4, &#x27;Северный ветер&#x27;, &#x27;O04&#x27;, &#x27;Автор&#x27;, 2),
+    (5, &#x27;Орбита Марса&#x27;, &#x27;O05&#x27;, &#x27;Автор&#x27;, 3);
+
 INSERT INTO readers VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO loans
     (id, copy_id, reader_id, issued_on, loan_days, fine_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;returned&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;returned&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;returned&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;issued&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;returned&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;returned&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;returned&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;returned&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;issued&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -583,7 +622,7 @@ JOIN book_copies AS o ON o.id = f.copy_id
 JOIN readers AS u ON u.id = f.reader_id
 ORDER BY f.issued_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM loans AS f
 JOIN book_copies AS o ON o.id = f.copy_id
@@ -617,12 +656,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO loans
     (id, copy_id, reader_id, issued_on, loan_days, fine_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE loans SET status = &#x27;returned&#x27; WHERE id = 5 AND status = &#x27;issued&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE loans SET status = &#x27;returned&#x27; WHERE id = 7 AND status = &#x27;issued&#x27;;
 COMMIT;
-SELECT id, status FROM loans WHERE id = 5;</code></pre></details></details><details id="practical-04" class="assignment-item"><summary>4. Продажи товаров<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-04"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта продаж товаров.</p><ul><li>Создайте таблицы «Категории», «Товары», «Покупатели» и «Продажи».</li><li>Для товара предусмотрите название, уникальный артикул, категорию и текущую цену; для покупателя — ФИО, уникальный номер карты и телефон.</li><li>В каждой продаже храните один товар, покупателя, дату, количество единиц, итоговую стоимость и статус.</li><li>Выведите список продаж с названиями товаров и ФИО покупателей, отсортированный по дате от новых к старым.</li><li>Найдите завершённые продажи товаров выбранной категории за октябрь 2026 года с положительной итоговой стоимостью.</li><li>Для покупателей, совершивших не менее двух завершённых покупок, определите количество продаж и общую сумму покупок.</li><li>Найдите покупателей без продаж и завершённые продажи стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию оформления новой продажи с последующим изменением её статуса на «завершена».</li></ul></div><div class="exam-editor"><label for="draft-4"><strong>Напиши решение SQL</strong></label><textarea id="draft-4" data-draft="4" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="4">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-4" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории 1:N Товары 1:N Продажи N:1 Покупатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">products</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">buyers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">sales</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории» связан 1:N с «Товары». Каждая строка «Продажи» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM loans WHERE id = 7;</code></pre></details></details><details id="practical-04" class="assignment-item"><summary>4. Продажи товаров<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-04"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта продаж товаров.</p><ul><li>Создайте таблицы «Категории», «Товары», «Покупатели» и «Продажи».</li><li>Для товара предусмотрите название, уникальный артикул, категорию и текущую цену; для покупателя — ФИО, уникальный номер карты и телефон.</li><li>В каждой продаже храните один товар, покупателя, дату, количество единиц, итоговую стоимость и статус.</li><li>Выведите список продаж с названиями товаров и ФИО покупателей, отсортированный по дате от новых к старым.</li><li>Найдите завершённые продажи товаров выбранной категории за октябрь 2026 года с положительной итоговой стоимостью.</li><li>Для покупателей, совершивших не менее двух завершённых покупок, определите количество продаж и общую сумму покупок.</li><li>Найдите покупателей без продаж и завершённые продажи стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию оформления новой продажи с последующим изменением её статуса на «завершена».</li></ul></div><div class="exam-editor"><label for="draft-4"><strong>Напиши решение SQL</strong></label><textarea id="draft-4" data-draft="4" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="4">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-4" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории 1:N Товары 1:N Продажи N:1 Покупатели"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">products</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">buyers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">sales</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории» (3 записи) связан 1:N с «Товары» (5 записей). В «Покупатели» 5 записей, в «Продажи» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE categories (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -651,21 +690,34 @@ CREATE TABLE sales (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO categories VALUES
+    (1, &#x27;Электроника&#x27;),
+    (2, &#x27;Канцтовары&#x27;),
+    (3, &#x27;Книги&#x27;);
+
 INSERT INTO products (id, name, sku, current_price_kopecks, category_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Клавиатура&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Мышь&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Ежедневник&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Набор ручек&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Справочник SQL&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO buyers VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO sales
     (id, product_id, buyer_id, recorded_on, units, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -675,7 +727,7 @@ JOIN products AS o ON o.id = f.product_id
 JOIN buyers AS u ON u.id = f.buyer_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM sales AS f
 JOIN products AS o ON o.id = f.product_id
@@ -709,12 +761,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO sales
     (id, product_id, buyer_id, recorded_on, units, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE sales SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE sales SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM sales WHERE id = 5;</code></pre></details></details><details id="practical-05" class="assignment-item"><summary>5. Гостиница<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-05"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования гостиничных номеров.</p><ul><li>Создайте таблицы «Типы номеров», «Номера», «Гости» и «Бронирования».</li><li>Для номера предусмотрите уникальный номер комнаты, тип и стоимость суток; для гостя — ФИО, уникальный код и телефон.</li><li>В бронированиях храните номер, гостя, дату заезда, количество ночей, общую стоимость проживания и статус.</li><li>Выведите список бронирований с номерами комнат и ФИО гостей, отсортированный по дате заезда от новых к старым.</li><li>Найдите завершённые проживания в номерах выбранного типа с датой заезда в октябре 2026 года и положительной стоимостью.</li><li>Для гостей, имеющих не менее двух завершённых проживаний, определите их количество и общую стоимость.</li><li>Найдите гостей без бронирований и завершённые проживания стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления бронирования с последующим изменением его статуса на «проживание завершено».</li></ul></div><div class="exam-editor"><label for="draft-5"><strong>Напиши решение SQL</strong></label><textarea id="draft-5" data-draft="5" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="5">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-5" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы номеров 1:N Номера 1:N Бронирования N:1 Гости"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">room_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">rooms</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">guests</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы номеров» связан 1:N с «Номера». Каждая строка «Бронирования» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM sales WHERE id = 7;</code></pre></details></details><details id="practical-05" class="assignment-item"><summary>5. Гостиница<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-05"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования гостиничных номеров.</p><ul><li>Создайте таблицы «Типы номеров», «Номера», «Гости» и «Бронирования».</li><li>Для номера предусмотрите уникальный номер комнаты, тип и стоимость суток; для гостя — ФИО, уникальный код и телефон.</li><li>В бронированиях храните номер, гостя, дату заезда, количество ночей, общую стоимость проживания и статус.</li><li>Выведите список бронирований с номерами комнат и ФИО гостей, отсортированный по дате заезда от новых к старым.</li><li>Найдите завершённые проживания в номерах выбранного типа с датой заезда в октябре 2026 года и положительной стоимостью.</li><li>Для гостей, имеющих не менее двух завершённых проживаний, определите их количество и общую стоимость.</li><li>Найдите гостей без бронирований и завершённые проживания стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления бронирования с последующим изменением его статуса на «проживание завершено».</li></ul></div><div class="exam-editor"><label for="draft-5"><strong>Напиши решение SQL</strong></label><textarea id="draft-5" data-draft="5" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="5">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-5" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы номеров 1:N Номера 1:N Бронирования N:1 Гости"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">room_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">rooms</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">guests</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы номеров» (3 записи) связан 1:N с «Номера» (5 записей). В «Гости» 5 записей, в «Бронирования» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE room_types (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -742,21 +794,34 @@ CREATE TABLE bookings (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;finished&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO room_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO room_types VALUES
+    (1, &#x27;Эконом&#x27;),
+    (2, &#x27;Комфорт&#x27;),
+    (3, &#x27;Люкс&#x27;);
+
 INSERT INTO rooms (id, room_number, daily_price_kopecks, room_type_id) VALUES
-(1, &#x27;101&#x27;, 50000, 1),
-(2, &#x27;102&#x27;, 50000, 2);
+    (1, &#x27;101&#x27;, 50000, 1),
+    (2, &#x27;102&#x27;, 50000, 1),
+    (3, &#x27;201&#x27;, 100000, 2),
+    (4, &#x27;202&#x27;, 100000, 2),
+    (5, &#x27;301&#x27;, 150000, 3);
+
 INSERT INTO guests VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO bookings
     (id, room_id, guest_id, arrival_on, nights, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;finished&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;finished&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;finished&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;finished&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;finished&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;finished&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;finished&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.room_number AS object_name, u.full_name,
@@ -766,7 +831,7 @@ JOIN rooms AS o ON o.id = f.room_id
 JOIN guests AS u ON u.id = f.guest_id
 ORDER BY f.arrival_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM bookings AS f
 JOIN rooms AS o ON o.id = f.room_id
@@ -800,12 +865,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO bookings
     (id, room_id, guest_id, arrival_on, nights, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE bookings SET status = &#x27;finished&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE bookings SET status = &#x27;finished&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM bookings WHERE id = 5;</code></pre></details></details><details id="practical-06" class="assignment-item"><summary>6. Автосервис<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-06"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта зака зов на выполнение автомобильных работ.</p><ul><li>Создайте таблицы «Категории услуг», «Услуги», «Клиенты» и «Заказы».</li><li>Для услуги предусмотрите название, уникальный код, категорию и стоимость нормо-часа; для клиента — ФИО, уникальный код и телефон.</li><li>В каждом заказе храните одну услугу, клиента, дату, целое число нормо-часов, общую стоимость и статус.</li><li>Выведите список заказов с названиями услуг и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные заказы выбранной категории услуг за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух выполненных заказов, определите количество заказов и общую стоимость работ.</li><li>Найдите клиентов без заказов и выполненные заказы стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию оформления нового заказа с последующим изменением его статуса на «работы выполнены».</li></ul></div><div class="exam-editor"><label for="draft-6"><strong>Напиши решение SQL</strong></label><textarea id="draft-6" data-draft="6" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="6">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-6" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Заказы N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">work_orders</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» связан 1:N с «Услуги». Каждая строка «Заказы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM bookings WHERE id = 7;</code></pre></details></details><details id="practical-06" class="assignment-item"><summary>6. Автосервис<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-06"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта зака зов на выполнение автомобильных работ.</p><ul><li>Создайте таблицы «Категории услуг», «Услуги», «Клиенты» и «Заказы».</li><li>Для услуги предусмотрите название, уникальный код, категорию и стоимость нормо-часа; для клиента — ФИО, уникальный код и телефон.</li><li>В каждом заказе храните одну услугу, клиента, дату, целое число нормо-часов, общую стоимость и статус.</li><li>Выведите список заказов с названиями услуг и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные заказы выбранной категории услуг за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух выполненных заказов, определите количество заказов и общую стоимость работ.</li><li>Найдите клиентов без заказов и выполненные заказы стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию оформления нового заказа с последующим изменением его статуса на «работы выполнены».</li></ul></div><div class="exam-editor"><label for="draft-6"><strong>Напиши решение SQL</strong></label><textarea id="draft-6" data-draft="6" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="6">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-6" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Заказы N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">work_orders</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» (3 записи) связан 1:N с «Услуги» (5 записей). В «Клиенты» 5 записей, в «Заказы» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE service_categories (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -834,21 +899,34 @@ CREATE TABLE work_orders (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO service_categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO service_categories VALUES
+    (1, &#x27;Диагностика&#x27;),
+    (2, &#x27;Слесарные работы&#x27;),
+    (3, &#x27;Шиномонтаж&#x27;);
+
 INSERT INTO services (id, name, service_code, hourly_price_kopecks, category_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Осмотр подвески&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Проверка двигателя&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Замена масла&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Ремонт тормозов&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Балансировка колёс&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO work_orders
     (id, service_id, client_id, recorded_on, labor_hours, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -858,7 +936,7 @@ JOIN services AS o ON o.id = f.service_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM work_orders AS f
 JOIN services AS o ON o.id = f.service_id
@@ -892,12 +970,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO work_orders
     (id, service_id, client_id, recorded_on, labor_hours, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE work_orders SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE work_orders SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM work_orders WHERE id = 5;</code></pre></details></details><details id="practical-07" class="assignment-item"><summary>7. Кинотеатр<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-07"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования билетов на фильмы.</p><ul><li>Создайте таблицы «Жанры», «Фильмы», «Зрители» и «Брони билетов».</li><li>Для фильма предусмотрите название, уникальный код, жанр и продолжительность; для зрителя — ФИО, уникальный код и телефон.</li><li>В брони храните фильм, зрителя, дату бронирования, количество билетов, общую стоимость и статус. Учёт сеансов и мест не требуется.</li><li>Выведите список броней с названиями фильмов и ФИО зрителей, отсортированный по дате от новых к старым.</li><li>Найдите выкупленные брони на фильмы выбранного жанра за октябрь 2026 года с положительной стоимостью.</li><li>Для зрителей, имеющих не менее двух выкупленных броней, определите количество таких броней и общую стоимость билетов.</li><li>Найдите зрителей без броней и выкупленные брони стоимостью выше средней среди выкупленных.</li><li>Выполните транзакцию добавления брони с последующим изменением её статуса на «билеты выкуплены».</li></ul></div><div class="exam-editor"><label for="draft-7"><strong>Напиши решение SQL</strong></label><textarea id="draft-7" data-draft="7" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="7">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-7" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Фильмы 1:N Брони билетов N:1 Зрители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">films</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">viewers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">ticket_bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» связан 1:N с «Фильмы». Каждая строка «Брони билетов» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM work_orders WHERE id = 7;</code></pre></details></details><details id="practical-07" class="assignment-item"><summary>7. Кинотеатр<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-07"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования билетов на фильмы.</p><ul><li>Создайте таблицы «Жанры», «Фильмы», «Зрители» и «Брони билетов».</li><li>Для фильма предусмотрите название, уникальный код, жанр и продолжительность; для зрителя — ФИО, уникальный код и телефон.</li><li>В брони храните фильм, зрителя, дату бронирования, количество билетов, общую стоимость и статус. Учёт сеансов и мест не требуется.</li><li>Выведите список броней с названиями фильмов и ФИО зрителей, отсортированный по дате от новых к старым.</li><li>Найдите выкупленные брони на фильмы выбранного жанра за октябрь 2026 года с положительной стоимостью.</li><li>Для зрителей, имеющих не менее двух выкупленных броней, определите количество таких броней и общую стоимость билетов.</li><li>Найдите зрителей без броней и выкупленные брони стоимостью выше средней среди выкупленных.</li><li>Выполните транзакцию добавления брони с последующим изменением её статуса на «билеты выкуплены».</li></ul></div><div class="exam-editor"><label for="draft-7"><strong>Напиши решение SQL</strong></label><textarea id="draft-7" data-draft="7" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="7">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-7" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Жанры 1:N Фильмы 1:N Брони билетов N:1 Зрители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">genres</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">films</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">viewers</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">ticket_bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Жанры» (3 записи) связан 1:N с «Фильмы» (5 записей). В «Зрители» 5 записей, в «Брони билетов» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE genres (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -926,21 +1004,34 @@ CREATE TABLE ticket_bookings (
         CHECK(status IN (&#x27;reserved&#x27;, &#x27;purchased&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO genres VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO genres VALUES
+    (1, &#x27;Фантастика&#x27;),
+    (2, &#x27;Драма&#x27;),
+    (3, &#x27;Комедия&#x27;);
+
 INSERT INTO films (id, name, film_code, duration_minutes, genre_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 110, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 110, 2);
+    (1, &#x27;Горизонт&#x27;, &#x27;O01&#x27;, 110, 1),
+    (2, &#x27;Сигнал с орбиты&#x27;, &#x27;O02&#x27;, 120, 1),
+    (3, &#x27;Тихий город&#x27;, &#x27;O03&#x27;, 130, 2),
+    (4, &#x27;Старый мост&#x27;, &#x27;O04&#x27;, 140, 2),
+    (5, &#x27;Выходной&#x27;, &#x27;O05&#x27;, 150, 3);
+
 INSERT INTO viewers VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO ticket_bookings
     (id, film_id, viewer_id, booked_on, tickets, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;purchased&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;purchased&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;purchased&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;reserved&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;purchased&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;purchased&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;purchased&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;purchased&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;reserved&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -950,7 +1041,7 @@ JOIN films AS o ON o.id = f.film_id
 JOIN viewers AS u ON u.id = f.viewer_id
 ORDER BY f.booked_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM ticket_bookings AS f
 JOIN films AS o ON o.id = f.film_id
@@ -984,12 +1075,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO ticket_bookings
     (id, film_id, viewer_id, booked_on, tickets, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE ticket_bookings SET status = &#x27;purchased&#x27; WHERE id = 5 AND status = &#x27;reserved&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE ticket_bookings SET status = &#x27;purchased&#x27; WHERE id = 7 AND status = &#x27;reserved&#x27;;
 COMMIT;
-SELECT id, status FROM ticket_bookings WHERE id = 5;</code></pre></details></details><details id="practical-08" class="assignment-item"><summary>8. Фитнес<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-08"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта оформления абонементов в фитнес центре.</p><ul><li>Создайте таблицы «Направления занятий», «Тарифы», «Посетители» и «Абонементы».</li><li>Для тарифа предусмотрите название, уникальный код, направление и базовую цену; для посетителя  — ФИО, уникальный номер клубной карты и телефон.</li><li>В абонементах храните тариф, посетителя, дату оформления, срок действия в днях, фактическую стоимость и статус.</li><li>Выведите список абонементов с названиями тарифов и ФИО посетителей, отсортированный по дате от новых к старым.</li><li>Найдите оплаченные и оформленные абонементы выбранного направления за октябрь 2026 года с положительной стоимостью.</li><li>Для посетителей, имеющих не менее двух оплаченных абонементов, определите их количество и общую стоимость.</li><li>Найдите посетителей без абонементов и оплаченные абонементы стоимостью выше средней среди оплаченных.</li><li>Выполните транзакцию добавления заявки на абонемент с последующим изменением её статуса на «оплачен и оформлен».</li></ul></div><div class="exam-editor"><label for="draft-8"><strong>Напиши решение SQL</strong></label><textarea id="draft-8" data-draft="8" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="8">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-8" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления занятий 1:N Тарифы 1:N Абонементы N:1 Посетители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">directions</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tariffs</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">visitors</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">memberships</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления занятий» связан 1:N с «Тарифы». Каждая строка «Абонементы» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM ticket_bookings WHERE id = 7;</code></pre></details></details><details id="practical-08" class="assignment-item"><summary>8. Фитнес<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-08"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта оформления абонементов в фитнес центре.</p><ul><li>Создайте таблицы «Направления занятий», «Тарифы», «Посетители» и «Абонементы».</li><li>Для тарифа предусмотрите название, уникальный код, направление и базовую цену; для посетителя  — ФИО, уникальный номер клубной карты и телефон.</li><li>В абонементах храните тариф, посетителя, дату оформления, срок действия в днях, фактическую стоимость и статус.</li><li>Выведите список абонементов с названиями тарифов и ФИО посетителей, отсортированный по дате от новых к старым.</li><li>Найдите оплаченные и оформленные абонементы выбранного направления за октябрь 2026 года с положительной стоимостью.</li><li>Для посетителей, имеющих не менее двух оплаченных абонементов, определите их количество и общую стоимость.</li><li>Найдите посетителей без абонементов и оплаченные абонементы стоимостью выше средней среди оплаченных.</li><li>Выполните транзакцию добавления заявки на абонемент с последующим изменением её статуса на «оплачен и оформлен».</li></ul></div><div class="exam-editor"><label for="draft-8"><strong>Напиши решение SQL</strong></label><textarea id="draft-8" data-draft="8" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="8">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-8" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Направления занятий 1:N Тарифы 1:N Абонементы N:1 Посетители"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">directions</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tariffs</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">visitors</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">memberships</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Направления занятий» (3 записи) связан 1:N с «Тарифы» (5 записей). В «Посетители» 5 записей, в «Абонементы» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE directions (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1018,21 +1109,34 @@ CREATE TABLE memberships (
         CHECK(status IN (&#x27;applied&#x27;, &#x27;paid_and_issued&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO directions VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO directions VALUES
+    (1, &#x27;Тренажёрный зал&#x27;),
+    (2, &#x27;Бассейн&#x27;),
+    (3, &#x27;Йога&#x27;);
+
 INSERT INTO tariffs (id, name, tariff_code, base_price_kopecks, direction_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Утренний зал&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Безлимит зал&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Свободное плавание&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Вечерний бассейн&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Хатха-йога&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO visitors VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO memberships
     (id, tariff_id, visitor_id, recorded_on, valid_days, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;paid_and_issued&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;paid_and_issued&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;paid_and_issued&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;applied&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;paid_and_issued&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;paid_and_issued&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;paid_and_issued&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;paid_and_issued&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;applied&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1042,7 +1146,7 @@ JOIN tariffs AS o ON o.id = f.tariff_id
 JOIN visitors AS u ON u.id = f.visitor_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM memberships AS f
 JOIN tariffs AS o ON o.id = f.tariff_id
@@ -1076,12 +1180,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO memberships
     (id, tariff_id, visitor_id, recorded_on, valid_days, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE memberships SET status = &#x27;paid_and_issued&#x27; WHERE id = 5 AND status = &#x27;applied&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE memberships SET status = &#x27;paid_and_issued&#x27; WHERE id = 7 AND status = &#x27;applied&#x27;;
 COMMIT;
-SELECT id, status FROM memberships WHERE id = 5;</code></pre></details></details><details id="practical-09" class="assignment-item"><summary>9. Туризм<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-09"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заявок на туристические поездки.</p><ul><li>Создайте таблицы «Страны», «Туры», «Туристы» и «Заявки на туры».</li><li>Для тура предусмотрите название, уникальный код, страну и базовую цену на человека; для туриста — ФИО, уникальный код и телефон.</li><li>В заявке храните тур, туриста-заказчика, дату, количество участников поездки, общую стоимость и статус.</li><li>Выведите список заявок с названиями туров и ФИО заказчиков, отсортированный по дате от новых к старым.</li><li>Найдите подтверждённые и оплаченные заявки на туры в выбранную страну за октябрь 2026 года с положительной стоимостью.</li><li>Для туристов, имеющих не менее двух оплаченных заявок, определите количество заявок и общую стоимость поездок.</li><li>Найдите туристов без заявок и оплаченные заявки стоимостью выше средней среди оплаченных.</li><li>Выполните транзакцию добавления заявки на тур с последующим изменением её статуса на «подтверждена и оплачена».</li></ul></div><div class="exam-editor"><label for="draft-9"><strong>Напиши решение SQL</strong></label><textarea id="draft-9" data-draft="9" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="9">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-9" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Страны 1:N Туры 1:N Заявки на туры N:1 Туристы"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">countries</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tours</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">tourists</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">applications</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Страны» связан 1:N с «Туры». Каждая строка «Заявки на туры» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM memberships WHERE id = 7;</code></pre></details></details><details id="practical-09" class="assignment-item"><summary>9. Туризм<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-09"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заявок на туристические поездки.</p><ul><li>Создайте таблицы «Страны», «Туры», «Туристы» и «Заявки на туры».</li><li>Для тура предусмотрите название, уникальный код, страну и базовую цену на человека; для туриста — ФИО, уникальный код и телефон.</li><li>В заявке храните тур, туриста-заказчика, дату, количество участников поездки, общую стоимость и статус.</li><li>Выведите список заявок с названиями туров и ФИО заказчиков, отсортированный по дате от новых к старым.</li><li>Найдите подтверждённые и оплаченные заявки на туры в выбранную страну за октябрь 2026 года с положительной стоимостью.</li><li>Для туристов, имеющих не менее двух оплаченных заявок, определите количество заявок и общую стоимость поездок.</li><li>Найдите туристов без заявок и оплаченные заявки стоимостью выше средней среди оплаченных.</li><li>Выполните транзакцию добавления заявки на тур с последующим изменением её статуса на «подтверждена и оплачена».</li></ul></div><div class="exam-editor"><label for="draft-9"><strong>Напиши решение SQL</strong></label><textarea id="draft-9" data-draft="9" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="9">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-9" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Страны 1:N Туры 1:N Заявки на туры N:1 Туристы"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">countries</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">tours</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">tourists</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">applications</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Страны» (3 записи) связан 1:N с «Туры» (5 записей). В «Туристы» 5 записей, в «Заявки на туры» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE countries (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1110,21 +1214,34 @@ CREATE TABLE applications (
         CHECK(status IN (&#x27;submitted&#x27;, &#x27;confirmed_and_paid&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO countries VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO countries VALUES
+    (1, &#x27;Турция&#x27;),
+    (2, &#x27;Египет&#x27;),
+    (3, &#x27;Грузия&#x27;);
+
 INSERT INTO tours (id, name, tour_code, person_price_kopecks, countrie_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Анталья 7 ночей&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Стамбул уикенд&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Красное море&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Каир и пирамиды&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Тбилиси и горы&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO tourists VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO applications
     (id, tour_id, tourist_id, recorded_on, participants, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;confirmed_and_paid&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;confirmed_and_paid&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;confirmed_and_paid&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;submitted&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;confirmed_and_paid&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;confirmed_and_paid&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;confirmed_and_paid&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;confirmed_and_paid&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;submitted&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1134,7 +1251,7 @@ JOIN tours AS o ON o.id = f.tour_id
 JOIN tourists AS u ON u.id = f.tourist_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM applications AS f
 JOIN tours AS o ON o.id = f.tour_id
@@ -1168,12 +1285,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO applications
     (id, tour_id, tourist_id, recorded_on, participants, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE applications SET status = &#x27;confirmed_and_paid&#x27; WHERE id = 5 AND status = &#x27;submitted&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE applications SET status = &#x27;confirmed_and_paid&#x27; WHERE id = 7 AND status = &#x27;submitted&#x27;;
 COMMIT;
-SELECT id, status FROM applications WHERE id = 5;</code></pre></details></details><details id="practical-10" class="assignment-item"><summary>10. Ветеринарная клиника<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-10"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта посещений ветеринарной клиники.</p><ul><li>Создайте таблицы «Виды животных», «Животные», «Врачи» и «Посещения».</li><li>Для животного предусмотрите кличку, уникальный номер ветеринарной карты, вид и год рождения; для врача  — ФИО, уникальный табельный номер и телефон.</li><li>В посещениях храните животное, врача, дату, длительность, стоимость и статус.</li><li>Выведите список посещений с кличками животных и ФИО врачей, отсортированный по дате от новых к старым.</li><li>Найдите проведённые платные посещения животных выбранного вида за октябрь 2026 года.</li><li>Для врачей, выполнивших не менее двух посещений, определите количество проведённых посещений и их общую стоимость.</li><li>Найдите врачей без посещений и проведённые посещения стоимостью выше средней среди проведённых.</li><li>Выполните транзакцию добавления посещения с последующим изменением его статуса на «проведено».</li></ul></div><div class="exam-editor"><label for="draft-10"><strong>Напиши решение SQL</strong></label><textarea id="draft-10" data-draft="10" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="10">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-10" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды животных 1:N Животные 1:N Посещения N:1 Врачи"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">species</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">animals</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">vets</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды животных» связан 1:N с «Животные». Каждая строка «Посещения» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM applications WHERE id = 7;</code></pre></details></details><details id="practical-10" class="assignment-item"><summary>10. Ветеринарная клиника<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-10"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта посещений ветеринарной клиники.</p><ul><li>Создайте таблицы «Виды животных», «Животные», «Врачи» и «Посещения».</li><li>Для животного предусмотрите кличку, уникальный номер ветеринарной карты, вид и год рождения; для врача  — ФИО, уникальный табельный номер и телефон.</li><li>В посещениях храните животное, врача, дату, длительность, стоимость и статус.</li><li>Выведите список посещений с кличками животных и ФИО врачей, отсортированный по дате от новых к старым.</li><li>Найдите проведённые платные посещения животных выбранного вида за октябрь 2026 года.</li><li>Для врачей, выполнивших не менее двух посещений, определите количество проведённых посещений и их общую стоимость.</li><li>Найдите врачей без посещений и проведённые посещения стоимостью выше средней среди проведённых.</li><li>Выполните транзакцию добавления посещения с последующим изменением его статуса на «проведено».</li></ul></div><div class="exam-editor"><label for="draft-10"><strong>Напиши решение SQL</strong></label><textarea id="draft-10" data-draft="10" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="10">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-10" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды животных 1:N Животные 1:N Посещения N:1 Врачи"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">species</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">animals</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">vets</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды животных» (3 записи) связан 1:N с «Животные» (5 записей). В «Врачи» 5 записей, в «Посещения» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE species (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1202,21 +1319,34 @@ CREATE TABLE appointments (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;performed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO species VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO species VALUES
+    (1, &#x27;Кошки&#x27;),
+    (2, &#x27;Собаки&#x27;),
+    (3, &#x27;Птицы&#x27;);
+
 INSERT INTO animals (id, name, vet_card, birth_year, species_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 2021, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 2021, 2);
+    (1, &#x27;Барсик&#x27;, &#x27;O01&#x27;, 2020, 1),
+    (2, &#x27;Мурка&#x27;, &#x27;O02&#x27;, 2021, 1),
+    (3, &#x27;Рекс&#x27;, &#x27;O03&#x27;, 2022, 2),
+    (4, &#x27;Бим&#x27;, &#x27;O04&#x27;, 2023, 2),
+    (5, &#x27;Кеша&#x27;, &#x27;O05&#x27;, 2024, 3);
+
 INSERT INTO vets VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO appointments
     (id, animal_id, vet_id, recorded_on, duration_minutes, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;performed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;performed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;performed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;performed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;performed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;performed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;performed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1226,7 +1356,7 @@ JOIN animals AS o ON o.id = f.animal_id
 JOIN vets AS u ON u.id = f.vet_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM appointments AS f
 JOIN animals AS o ON o.id = f.animal_id
@@ -1260,12 +1390,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO appointments
     (id, animal_id, vet_id, recorded_on, duration_minutes, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE appointments SET status = &#x27;performed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE appointments SET status = &#x27;performed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM appointments WHERE id = 5;</code></pre></details></details><details id="practical-11" class="assignment-item"><summary>11. Прокат<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-11"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта выдачи оборудования в прокат.</p><ul><li>Создайте таблицы «Категории оборудования», «Оборудование», «Клиенты» и «Операции проката».</li><li>Для единицы оборудования предусмотрите название, уникальный инвентарный номер, категорию и стоимость суток проката; для клиента  — ФИО, уникальный код и телефон.</li><li>В операции проката храните единицу оборудования, клиента, дату начала, количество дней, общую стоимость и статус. Проверка пересечения сроков проката не требуется.</li><li>Выведите список операций с названиями оборудования и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые операции проката оборудования выбранной категории за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух завершённых операций, определите их количество и общую стоимость проката.</li><li>Найдите клиентов без операций проката и завершённые операции стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию оформления новой операции проката с последующим изменением её статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-11"><strong>Напиши решение SQL</strong></label><textarea id="draft-11" data-draft="11" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="11">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-11" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории оборудования 1:N Оборудование 1:N Операции проката N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">equipment_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">equipment</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">rentals</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории оборудования» связан 1:N с «Оборудование». Каждая строка «Операции проката» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM appointments WHERE id = 7;</code></pre></details></details><details id="practical-11" class="assignment-item"><summary>11. Прокат<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-11"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта выдачи оборудования в прокат.</p><ul><li>Создайте таблицы «Категории оборудования», «Оборудование», «Клиенты» и «Операции проката».</li><li>Для единицы оборудования предусмотрите название, уникальный инвентарный номер, категорию и стоимость суток проката; для клиента  — ФИО, уникальный код и телефон.</li><li>В операции проката храните единицу оборудования, клиента, дату начала, количество дней, общую стоимость и статус. Проверка пересечения сроков проката не требуется.</li><li>Выведите список операций с названиями оборудования и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые операции проката оборудования выбранной категории за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух завершённых операций, определите их количество и общую стоимость проката.</li><li>Найдите клиентов без операций проката и завершённые операции стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию оформления новой операции проката с последующим изменением её статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-11"><strong>Напиши решение SQL</strong></label><textarea id="draft-11" data-draft="11" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="11">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-11" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории оборудования 1:N Оборудование 1:N Операции проката N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">equipment_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">equipment</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">rentals</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории оборудования» (3 записи) связан 1:N с «Оборудование» (5 записей). В «Клиенты» 5 записей, в «Операции проката» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE equipment_types (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1294,21 +1424,34 @@ CREATE TABLE rentals (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO equipment_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO equipment_types VALUES
+    (1, &#x27;Инструменты&#x27;),
+    (2, &#x27;Туризм&#x27;),
+    (3, &#x27;Спорт&#x27;);
+
 INSERT INTO equipment (id, name, inventory_number, daily_price_kopecks, equipment_type_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Перфоратор&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Шуруповёрт&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Палатка 4-местная&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Спальный мешок&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Велосипед&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO rentals
     (id, equipment_id, client_id, started_on, rental_days, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1318,7 +1461,7 @@ JOIN equipment AS o ON o.id = f.equipment_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.started_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM rentals AS f
 JOIN equipment AS o ON o.id = f.equipment_id
@@ -1352,12 +1495,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO rentals
     (id, equipment_id, client_id, started_on, rental_days, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE rentals SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE rentals SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM rentals WHERE id = 5;</code></pre></details></details><details id="practical-12" class="assignment-item"><summary>12. Салон красоты<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-12"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта записей клиентов на услуги салона красоты.</p><ul><li>Создайте таблицы «Категории услуг», «Услуги», «Клиенты» и «Записи на обслуживание».</li><li>Для услуги предусмотрите название, уникальный код, категорию и базовую цену; для клиента — ФИО, уникальный код и телефон.</li><li>В записи на обслуживание храните одну услугу, клиента, дату, продолжительность в минутах, фактическую стоимость и статус. Учёт мастеров и расписания не требуется.</li><li>Выведите список записей с названиями услуг и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные платные записи выбранной категории услуг за октябрь 2026 года.</li><li>Для клиентов, имеющих не менее двух выполненных записей, определите их количество и общую стоимость обслуживания.</li><li>Найдите клиентов без записей и выполненные записи стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию добавления записи на обслуживание с последующим изменением её статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-12"><strong>Напиши решение SQL</strong></label><textarea id="draft-12" data-draft="12" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="12">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-12" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Записи на обслуживание N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» связан 1:N с «Услуги». Каждая строка «Записи на обслуживание» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM rentals WHERE id = 7;</code></pre></details></details><details id="practical-12" class="assignment-item"><summary>12. Салон красоты<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-12"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта записей клиентов на услуги салона красоты.</p><ul><li>Создайте таблицы «Категории услуг», «Услуги», «Клиенты» и «Записи на обслуживание».</li><li>Для услуги предусмотрите название, уникальный код, категорию и базовую цену; для клиента — ФИО, уникальный код и телефон.</li><li>В записи на обслуживание храните одну услугу, клиента, дату, продолжительность в минутах, фактическую стоимость и статус. Учёт мастеров и расписания не требуется.</li><li>Выведите список записей с названиями услуг и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные платные записи выбранной категории услуг за октябрь 2026 года.</li><li>Для клиентов, имеющих не менее двух выполненных записей, определите их количество и общую стоимость обслуживания.</li><li>Найдите клиентов без записей и выполненные записи стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию добавления записи на обслуживание с последующим изменением её статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-12"><strong>Напиши решение SQL</strong></label><textarea id="draft-12" data-draft="12" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="12">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-12" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Категории услуг 1:N Услуги 1:N Записи на обслуживание N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">service_categories</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">services</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">appointments</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Категории услуг» (3 записи) связан 1:N с «Услуги» (5 записей). В «Клиенты» 5 записей, в «Записи на обслуживание» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE service_categories (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1386,21 +1529,34 @@ CREATE TABLE appointments (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO service_categories VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO service_categories VALUES
+    (1, &#x27;Парикмахерские&#x27;),
+    (2, &#x27;Маникюр&#x27;),
+    (3, &#x27;Косметология&#x27;);
+
 INSERT INTO services (id, name, service_code, base_price_kopecks, category_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Мужская стрижка&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Укладка волос&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Аппаратный маникюр&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Покрытие гель-лак&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Чистка лица&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO appointments
     (id, service_id, client_id, recorded_on, duration_minutes, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1410,7 +1566,7 @@ JOIN services AS o ON o.id = f.service_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM appointments AS f
 JOIN services AS o ON o.id = f.service_id
@@ -1444,12 +1600,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO appointments
     (id, service_id, client_id, recorded_on, duration_minutes, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE appointments SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE appointments SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM appointments WHERE id = 5;</code></pre></details></details><details id="practical-13" class="assignment-item"><summary>13. Доставка<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-13"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заказов на доставку отправлений.</p><ul><li>Создайте таблицы «Районы», «Курьеры», «Клиенты» и «Заказы на доставку».</li><li>Для курьера предусмотрите ФИО, уникальный табельный номер и закреплённый район; для клиента — ФИО, уникальный код и телефон. Каждый курьер работает в одном районе.</li><li>В заказе храните курьера, клиента, адрес доставки, дату, количество отправлений, общую стоимость доставки и статус.</li><li>Выведите список заказов с ФИО курьеров и клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные заказы курьеров выбранного района за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух выполненных заказов, определите их количество и общую стоимость доставки.</li><li>Найдите клиентов без заказов и выполненные заказы стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию оформления заказа на доставку с последующим изменением его статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-13"><strong>Напиши решение SQL</strong></label><textarea id="draft-13" data-draft="13" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="13">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-13" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Районы 1:N Курьеры 1:N Заказы на доставку N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">districts</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">couriers</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">deliveries</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Районы» связан 1:N с «Курьеры». Каждая строка «Заказы на доставку» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM appointments WHERE id = 7;</code></pre></details></details><details id="practical-13" class="assignment-item"><summary>13. Доставка<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-13"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заказов на доставку отправлений.</p><ul><li>Создайте таблицы «Районы», «Курьеры», «Клиенты» и «Заказы на доставку».</li><li>Для курьера предусмотрите ФИО, уникальный табельный номер и закреплённый район; для клиента — ФИО, уникальный код и телефон. Каждый курьер работает в одном районе.</li><li>В заказе храните курьера, клиента, адрес доставки, дату, количество отправлений, общую стоимость доставки и статус.</li><li>Выведите список заказов с ФИО курьеров и клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные заказы курьеров выбранного района за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух выполненных заказов, определите их количество и общую стоимость доставки.</li><li>Найдите клиентов без заказов и выполненные заказы стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию оформления заказа на доставку с последующим изменением его статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-13"><strong>Напиши решение SQL</strong></label><textarea id="draft-13" data-draft="13" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="13">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-13" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Районы 1:N Курьеры 1:N Заказы на доставку N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">districts</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">couriers</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">deliveries</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Районы» (3 записи) связан 1:N с «Курьеры» (5 записей). В «Клиенты» 5 записей, в «Заказы на доставку» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE districts (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1478,21 +1634,34 @@ CREATE TABLE deliveries (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO districts VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO districts VALUES
+    (1, &#x27;Центральный&#x27;),
+    (2, &#x27;Северный&#x27;),
+    (3, &#x27;Южный&#x27;);
+
 INSERT INTO couriers (id, name, staff_number, district_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 2);
+    (1, &#x27;Орлов П.А.&#x27;, &#x27;O01&#x27;, 1),
+    (2, &#x27;Васильев К.М.&#x27;, &#x27;O02&#x27;, 1),
+    (3, &#x27;Громов С.Н.&#x27;, &#x27;O03&#x27;, 2),
+    (4, &#x27;Белов А.Р.&#x27;, &#x27;O04&#x27;, 2),
+    (5, &#x27;Захаров В.Д.&#x27;, &#x27;O05&#x27;, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO deliveries
     (id, courier_id, client_id, recorded_on, parcels, total_kopecks, status, delivery_address)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;, &#x27;Учебное значение&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;, &#x27;ул. Ленина, 10&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;, &#x27;пр. Мира, 25&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;, &#x27;ул. Садовая, 4&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;, &#x27;ул. Парковая, 12&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;, &#x27;ул. Лесная, 7&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;, &#x27;ул. Речная, 3&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1502,7 +1671,7 @@ JOIN couriers AS o ON o.id = f.courier_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM deliveries AS f
 JOIN couriers AS o ON o.id = f.courier_id
@@ -1536,12 +1705,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO deliveries
     (id, courier_id, client_id, recorded_on, parcels, total_kopecks, delivery_address)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;Учебное значение&#x27;);
-UPDATE deliveries SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;ул. Кирова, 18&#x27;);
+UPDATE deliveries SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM deliveries WHERE id = 5;</code></pre></details></details><details id="practical-14" class="assignment-item"><summary>14. Ремонт техники<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-14"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заявок на ремонт бытовой техники.</p><ul><li>Создайте таблицы «Виды техники», «Устройства», «Клиенты» и «Заявки на ремонт».</li><li>Для устройства предусмотрите название, модель, уникальный инвентарный номер и вид техники; для клиента  — ФИО, уникальный код и телефон.</li><li>В заявке храните устройство, клиента -заказчика, дату обращения, описание неисправности, целое число часов работы, стоимость ремонта и статус. Учёт запчастей не требуется.</li><li>Выведите список заявок с названиями устройств и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные платные заявки на ремонт техники выбранного вида за октябрь 2026 года.</li><li>Для клиентов, имеющих не менее двух выполненных заявок, определите их количество и общую стоимость ремонта.</li><li>Найдите клиентов без заявок и выполненные заявки стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию добавления заявки на ремонт с последующим изменением её статуса с planned на completed</li></ul></div><div class="exam-editor"><label for="draft-14"><strong>Напиши решение SQL</strong></label><textarea id="draft-14" data-draft="14" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="14">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-14" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды техники 1:N Устройства 1:N Заявки на ремонт N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">device_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">devices</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">repairs</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды техники» связан 1:N с «Устройства». Каждая строка «Заявки на ремонт» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM deliveries WHERE id = 7;</code></pre></details></details><details id="practical-14" class="assignment-item"><summary>14. Ремонт техники<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-14"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта заявок на ремонт бытовой техники.</p><ul><li>Создайте таблицы «Виды техники», «Устройства», «Клиенты» и «Заявки на ремонт».</li><li>Для устройства предусмотрите название, модель, уникальный инвентарный номер и вид техники; для клиента  — ФИО, уникальный код и телефон.</li><li>В заявке храните устройство, клиента -заказчика, дату обращения, описание неисправности, целое число часов работы, стоимость ремонта и статус. Учёт запчастей не требуется.</li><li>Выведите список заявок с названиями устройств и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите выполненные платные заявки на ремонт техники выбранного вида за октябрь 2026 года.</li><li>Для клиентов, имеющих не менее двух выполненных заявок, определите их количество и общую стоимость ремонта.</li><li>Найдите клиентов без заявок и выполненные заявки стоимостью выше средней среди выполненных.</li><li>Выполните транзакцию добавления заявки на ремонт с последующим изменением её статуса с planned на completed</li></ul></div><div class="exam-editor"><label for="draft-14"><strong>Напиши решение SQL</strong></label><textarea id="draft-14" data-draft="14" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="14">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-14" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Виды техники 1:N Устройства 1:N Заявки на ремонт N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">device_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">devices</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">repairs</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Виды техники» (3 записи) связан 1:N с «Устройства» (5 записей). В «Клиенты» 5 записей, в «Заявки на ремонт» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE device_types (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1571,21 +1740,34 @@ CREATE TABLE repairs (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO device_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO device_types VALUES
+    (1, &#x27;Холодильники&#x27;),
+    (2, &#x27;Стиральные машины&#x27;),
+    (3, &#x27;Пылесосы&#x27;);
+
 INSERT INTO devices (id, name, inventory_number, model, device_type_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, &#x27;Модель А&#x27;, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, &#x27;Модель А&#x27;, 2);
+    (1, &#x27;Холодильник Атлант&#x27;, &#x27;O01&#x27;, &#x27;Модель А&#x27;, 1),
+    (2, &#x27;Холодильник Индезит&#x27;, &#x27;O02&#x27;, &#x27;Модель А&#x27;, 1),
+    (3, &#x27;Машина Бош&#x27;, &#x27;O03&#x27;, &#x27;Модель А&#x27;, 2),
+    (4, &#x27;Машина LG&#x27;, &#x27;O04&#x27;, &#x27;Модель А&#x27;, 2),
+    (5, &#x27;Пылесос Филипс&#x27;, &#x27;O05&#x27;, &#x27;Модель А&#x27;, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO repairs
     (id, device_id, client_id, requested_on, labor_hours, total_kopecks, status, fault_description)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;, &#x27;Учебное значение&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;, &#x27;Учебное значение&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;, &#x27;Не морозит камера&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;, &#x27;Шум компрессора&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;, &#x27;Не сливает воду&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;, &#x27;Ошибка дисплея&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;, &#x27;Слабая тяга&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;, &#x27;Не включается&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1595,7 +1777,7 @@ JOIN devices AS o ON o.id = f.device_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.requested_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM repairs AS f
 JOIN devices AS o ON o.id = f.device_id
@@ -1629,12 +1811,12 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO repairs
     (id, device_id, client_id, requested_on, labor_hours, total_kopecks, fault_description)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;Учебное значение&#x27;);
-UPDATE repairs SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000, &#x27;Замена подшипника&#x27;);
+UPDATE repairs SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM repairs WHERE id = 5;</code></pre></details></details><details id="practical-15" class="assignment-item"><summary>15. Фотостудия<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-15"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования залов фотостудии.</p><ul><li>Создайте таблицы «Типы залов», «Залы», «Клиенты» и «Бронирования».</li><li>Для зала предусмотрите название, уникальный код, тип и стоимость часа аренды; для клиента — ФИО, уникальный код и телефон.</li><li>В бронировании храните зал, клиента, дату, целое число часов аренды, общую стоимость и статус. Проверка пересечения времени бронирований не требуется.</li><li>Выведите список бронирований с названиями залов и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые бронирования залов выбранного типа за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух завершённых бронирований, определите их количество и общую стоимость аренды.</li><li>Найдите клиентов без бронирований и завершённые бронирования стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления бронирования с последующим изменением его статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-15"><strong>Напиши решение SQL</strong></label><textarea id="draft-15" data-draft="15" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="15">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-15" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы залов 1:N Залы 1:N Бронирования N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">hall_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">halls</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы залов» связан 1:N с «Залы». Каждая строка «Бронирования» ссылается на один объект и одного участника. Пробные отчёты выводят события 3, 2, 4, 1 по дате, события 1 и 2 за октябрь, участника 1 с двумя событиями и суммой 40000 копеек, участника 3 без записей и событие 2 со значением выше среднего. Событие 5 добавляется после отчётов. При ошибке до фиксации выполните ROLLBACK.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
+SELECT id, status FROM repairs WHERE id = 7;</code></pre></details></details><details id="practical-15" class="assignment-item"><summary>15. Фотостудия<span class="assignment-done" hidden>✓ Решено</span></summary><label class="assignment-mark"><input type="checkbox" data-assignment="practical-15"> Я решил эту задачу</label><div class="task-brief"><p><strong>Задание варианта.</strong> Разработайте базу данных для учёта бронирования залов фотостудии.</p><ul><li>Создайте таблицы «Типы залов», «Залы», «Клиенты» и «Бронирования».</li><li>Для зала предусмотрите название, уникальный код, тип и стоимость часа аренды; для клиента — ФИО, уникальный код и телефон.</li><li>В бронировании храните зал, клиента, дату, целое число часов аренды, общую стоимость и статус. Проверка пересечения времени бронирований не требуется.</li><li>Выведите список бронирований с названиями залов и ФИО клиентов, отсортированный по дате от новых к старым.</li><li>Найдите завершённые бронирования залов выбранного типа за октябрь 2026 года с положительной стоимостью.</li><li>Для клиентов, имеющих не менее двух завершённых бронирований, определите их количество и общую стоимость аренды.</li><li>Найдите клиентов без бронирований и завершённые бронирования стоимостью выше средней среди завершённых.</li><li>Выполните транзакцию добавления бронирования с последующим изменением его статуса с planned на completed.</li></ul></div><div class="exam-editor"><label for="draft-15"><strong>Напиши решение SQL</strong></label><textarea id="draft-15" data-draft="15" rows="9" spellcheck="false" placeholder="Пиши SQL здесь…"></textarea><button type="button" data-run="15">Выполнить SQL</button> <span>Черновик сохраняется в браузере.</span><pre id="result-15" role="status" hidden></pre></div><details><summary>Показать ответ и решение</summary><svg class="schema" viewBox="0 0 576 150" role="img" aria-label="Типы залов 1:N Залы 1:N Бронирования N:1 Клиенты"><path d="M155 22h55m155 0h55m-77 100h155V45"/><g><text x="9" y="30">hall_types</text><rect x="0" y="0" width="155" height="45" rx="8"/><text x="219" y="30">halls</text><rect x="210" y="0" width="155" height="45" rx="8"/><text x="219" y="130">clients</text><rect x="210" y="100" width="155" height="45" rx="8"/><text x="429" y="30">bookings</text><rect x="420" y="0" width="155" height="45" rx="8"/></g><text x="168" y="17">1:N</text><text x="377" y="17">1:N</text><text x="371" y="116">1:N</text></svg><p>Справочник «Типы залов» (3 записи) связан 1:N с «Залы» (5 записей). В «Клиенты» 5 записей, в «Бронирования» 6 исходных записей. Отчёты выводят события 3, 2, 5, 4, 1, 6 по убыванию даты, события 1 и 2 за октябрь в группе 1, участника 1 с двумя завершёнными событиями и суммой 40000 копеек, участника 5 без записей и события 2, 3 выше среднего (18750). Событие 7 добавляется и завершается в транзакции.</p><pre><code class="language-sql">PRAGMA foreign_keys = ON;
 
--- 1. Справочник, объект, участник и события
+-- 1. Справочник (3 записи), объекты (5), участники (5) и операции (6)
 CREATE TABLE hall_types (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -1663,21 +1845,34 @@ CREATE TABLE bookings (
         CHECK(status IN (&#x27;planned&#x27;, &#x27;completed&#x27;, &#x27;canceled&#x27;))
 );
 
-INSERT INTO hall_types VALUES (1,&#x27;Группа А&#x27;), (2,&#x27;Группа Б&#x27;);
+INSERT INTO hall_types VALUES
+    (1, &#x27;Циклорама&#x27;),
+    (2, &#x27;Интерьерный&#x27;),
+    (3, &#x27;Предметный&#x27;);
+
 INSERT INTO halls (id, name, hall_code, hourly_price_kopecks, hall_type_id) VALUES
-(1, &#x27;Объект А&#x27;, &#x27;O01&#x27;, 50000, 1),
-(2, &#x27;Объект Б&#x27;, &#x27;O02&#x27;, 50000, 2);
+    (1, &#x27;Белый зал&#x27;, &#x27;O01&#x27;, 50000, 1),
+    (2, &#x27;Угловая циклорама&#x27;, &#x27;O02&#x27;, 50000, 1),
+    (3, &#x27;Лофт&#x27;, &#x27;O03&#x27;, 100000, 2),
+    (4, &#x27;Скандинавия&#x27;, &#x27;O04&#x27;, 100000, 2),
+    (5, &#x27;Мини-студия&#x27;, &#x27;O05&#x27;, 150000, 3);
+
 INSERT INTO clients VALUES
-    (1,&#x27;Участник А&#x27;,&#x27;U01&#x27;,&#x27;+70000000001&#x27;),
-    (2,&#x27;Участник Б&#x27;,&#x27;U02&#x27;,&#x27;+70000000002&#x27;),
-    (3,&#x27;Без записей&#x27;,&#x27;U03&#x27;,NULL);
+    (1, &#x27;Иванов И.И.&#x27;, &#x27;U01&#x27;, &#x27;+79000000001&#x27;),
+    (2, &#x27;Петров П.П.&#x27;, &#x27;U02&#x27;, &#x27;+79000000002&#x27;),
+    (3, &#x27;Сидорова А.В.&#x27;, &#x27;U03&#x27;, &#x27;+79000000003&#x27;),
+    (4, &#x27;Кузнецов Д.С.&#x27;, &#x27;U04&#x27;, &#x27;+79000000004&#x27;),
+    (5, &#x27;Смирнова Е.О.&#x27;, &#x27;U05&#x27;, NULL);
 
 INSERT INTO bookings
     (id, hall_id, client_id, recorded_on, rental_hours, total_kopecks, status)
-VALUES (1,1,1,&#x27;2026-10-01&#x27;,2,10000,&#x27;completed&#x27;),
-       (2,1,1,&#x27;2026-10-31&#x27;,3,30000,&#x27;completed&#x27;),
-       (3,1,2,&#x27;2026-11-01&#x27;,1,20000,&#x27;completed&#x27;),
-       (4,2,2,&#x27;2026-10-19&#x27;,1,0,&#x27;planned&#x27;);
+VALUES
+    (1, 1, 1, &#x27;2026-10-03&#x27;, 2, 10000, &#x27;completed&#x27;),
+    (2, 2, 1, &#x27;2026-10-28&#x27;, 3, 30000, &#x27;completed&#x27;),
+    (3, 1, 2, &#x27;2026-11-02&#x27;, 1, 20000, &#x27;completed&#x27;),
+    (4, 3, 3, &#x27;2026-10-15&#x27;, 1, 15000, &#x27;completed&#x27;),
+    (5, 3, 2, &#x27;2026-10-19&#x27;, 1, 0, &#x27;planned&#x27;),
+    (6, 4, 4, &#x27;2026-09-25&#x27;, 2, 25000, &#x27;canceled&#x27;);
 
 -- 2. Список с названиями и датой от новых к старым
 SELECT f.id, o.name AS object_name, u.full_name,
@@ -1687,7 +1882,7 @@ JOIN halls AS o ON o.id = f.hall_id
 JOIN clients AS u ON u.id = f.client_id
 ORDER BY f.recorded_on DESC, f.id DESC;
 
--- 3. Выбранная группа 1, октябрь, завершённые и с суммой &gt; 0
+-- 3. Выбранная группа 1, октябрь 2026, завершённые и с суммой &gt; 0
 SELECT f.*
 FROM bookings AS f
 JOIN halls AS o ON o.id = f.hall_id
@@ -1721,8 +1916,8 @@ ORDER BY f.id;
 BEGIN;
 INSERT INTO bookings
     (id, hall_id, client_id, recorded_on, rental_hours, total_kopecks)
-VALUES (5, 1, 2, &#x27;2026-10-22&#x27;, 2, 40000);
-UPDATE bookings SET status = &#x27;completed&#x27; WHERE id = 5 AND status = &#x27;planned&#x27;;
+VALUES (7, 4, 3, &#x27;2026-10-22&#x27;, 2, 40000);
+UPDATE bookings SET status = &#x27;completed&#x27; WHERE id = 7 AND status = &#x27;planned&#x27;;
 COMMIT;
-SELECT id, status FROM bookings WHERE id = 5;</code></pre></details></details></section></main></div></div><div class="backdrop" id="nav-backdrop" hidden aria-hidden="true"></div><script src="assets/app.js"></script><script src="assets/theory-rubric.js"></script><script src="assets/sqljs/sql-asm.js"></script><script>
+SELECT id, status FROM bookings WHERE id = 7;</code></pre></details></details></section></main></div></div><div class="backdrop" id="nav-backdrop" hidden aria-hidden="true"></div><script src="assets/app.js"></script><script src="assets/theory-rubric.js"></script><script src="assets/sqljs/sql-asm.js"></script><script>
 (()=>{const buttons=[...document.querySelectorAll('[data-section]')];function show(id){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.section===id)));buttons.forEach(b=>document.getElementById(b.dataset.section).hidden=b.dataset.section!==id)}buttons.forEach(b=>b.addEventListener('click',()=>show(b.dataset.section)));const notesKey='opbd-exam-notes-v1';let notes={};try{const p=JSON.parse(safe.get(notesKey)||'{}');if(p&&typeof p==='object'&&!Array.isArray(p))notes=p}catch{}const theoryCards=[...document.querySelectorAll('#theory > details.card')];function refreshTheory(){let ok=0,no=0;theoryCards.forEach(c=>{const st=safe.get('opbd-theory-mark-'+c.id)||'';if(st==='ok')ok++;else if(st==='no')no++;const badge=c.querySelector('.theory-badge');if(badge){badge.hidden=!st;badge.dataset.state=st;badge.textContent=st==='ok'?'✓ Понимаю':st==='no'?'! Не понимаю':''}});const prog=document.getElementById('theory-progress');if(prog)prog.textContent='Понимаю: '+ok+' из '+theoryCards.length+(no?' · Не понимаю: '+no:'')}theoryCards.forEach(card=>{const summary=card.querySelector(':scope > summary');const badge=document.createElement('span');badge.className='theory-badge';badge.hidden=true;summary.append(badge);const answerBox=document.createElement('div');answerBox.className='theory-answer';answerBox.hidden=true;while(summary.nextSibling)answerBox.append(summary.nextSibling);const marks=document.createElement('div');marks.className='theory-marks';const mkCheck=(val,text)=>{const lbl=document.createElement('label');lbl.className='assignment-mark';const cb=document.createElement('input');cb.type='checkbox';cb.dataset.theoryMark=val;lbl.append(cb,' '+text);return [lbl,cb]};const [okLbl,okCb]=mkCheck('ok','Понимаю');const [noLbl,noCb]=mkCheck('no','Не понимаю');const savedMark=safe.get('opbd-theory-mark-'+card.id)||'';okCb.checked=savedMark==='ok';noCb.checked=savedMark==='no';okCb.addEventListener('change',()=>{if(okCb.checked)noCb.checked=false;safe.set('opbd-theory-mark-'+card.id,okCb.checked?'ok':'');refreshTheory()});noCb.addEventListener('change',()=>{if(noCb.checked)okCb.checked=false;safe.set('opbd-theory-mark-'+card.id,noCb.checked?'no':'');refreshTheory()});marks.append(okLbl,noLbl);const box=document.createElement('div');box.className='exam-practice';const input=document.createElement('textarea');input.rows=3;input.placeholder='Напиши своими словами, что помнишь по этому вопросу…';input.setAttribute('aria-label','Твой ответ на вопрос '+card.id);input.value=typeof notes[card.id]==='string'?notes[card.id]:'';input.addEventListener('input',()=>{if(input.value)notes[card.id]=input.value;else delete notes[card.id];safe.set(notesKey,JSON.stringify(notes))});const actions=document.createElement('div');actions.className='exam-practice-actions';const feedback=document.createElement('div');feedback.className='theory-check';feedback.setAttribute('role','status');feedback.hidden=true;const checkBtn=document.createElement('button');checkBtn.type='button';checkBtn.className='primary';checkBtn.textContent='Проверить';checkBtn.addEventListener('click',()=>{const text=input.value.trim().toLowerCase().replaceAll('ё','е');const items=(typeof THEORY_RUBRIC!=='undefined'&&THEORY_RUBRIC[card.id])||[];feedback.hidden=false;if(!text){feedback.dataset.kind='warn';feedback.innerHTML='<strong>Сначала напиши хотя бы 1–2 предложения своими словами.</strong>';return}let hits=0;const list=document.createElement('ul');items.forEach(item=>{const matched=item.terms.some(t=>text.includes(t));if(matched)hits++;const li=document.createElement('li');li.className=matched?'hit':'miss';li.textContent=(matched?'✓ ':'○ Не упомянуто: ')+item.label;list.append(li)});feedback.dataset.kind=hits===items.length?'good':hits>0?'':'warn';const head=document.createElement('strong');head.textContent=hits===items.length?'Отлично! Упомянуты все ключевые пункты ('+hits+' из '+items.length+').':'Зачтено пунктов: '+hits+' из '+items.length+'. Проверь, чего не хватает:';feedback.replaceChildren(head,list)});const toggle=document.createElement('button');toggle.type='button';toggle.textContent='Сверить с ответом';toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',()=>{answerBox.hidden=!answerBox.hidden;toggle.setAttribute('aria-expanded',String(!answerBox.hidden));toggle.textContent=answerBox.hidden?'Сверить с ответом':'Скрыть ответ'});const copyAi=document.createElement('button');copyAi.type='button';copyAi.textContent='Скопировать для ИИ';copyAi.addEventListener('click',async()=>{const title=summary.childNodes[0]?.textContent?.trim()||card.id;const userText=input.value.trim()||'(пока ничего не написал)';const payload='Вопрос по ОПБД: '+title+'\nМой ответ: '+userText+'\nПроверь строго как преподаватель: что верно, чего не хватает и что поправить.';let ok=false;try{await navigator.clipboard.writeText(payload);ok=true}catch{ok=typeof legacyCopy==='function'&&legacyCopy(payload)}copyAi.textContent=ok?'Скопировано':'Не удалось скопировать';setTimeout(()=>{copyAi.textContent='Скопировать для ИИ'},2000)});const clear=document.createElement('button');clear.type='button';clear.textContent='Очистить';clear.addEventListener('click',()=>{input.value='';feedback.hidden=true;delete notes[card.id];safe.set(notesKey,JSON.stringify(notes));input.focus()});actions.append(checkBtn,toggle,copyAi,clear);box.append(input,actions,feedback);card.append(marks,box,answerBox)});refreshTheory();const controls=[...document.querySelectorAll('[data-assignment]')];function refresh(){for(const [prefix,id] of [['practical-','variants-progress'],['situation-','cases-progress']]){const a=controls.filter(x=>x.dataset.assignment.startsWith(prefix));document.getElementById(id).textContent='Отмечено: '+a.filter(x=>x.checked).length+' из '+a.length}controls.forEach(x=>{x.closest('details').querySelector('.assignment-done').hidden=!x.checked})}controls.forEach(x=>{x.checked=safe.get('opbd-assignment-'+x.dataset.assignment)==='1';x.addEventListener('change',()=>{safe.set('opbd-assignment-'+x.dataset.assignment,x.checked?'1':'0');refresh()})});refresh();document.querySelectorAll('[data-draft]').forEach(x=>{const key='opbd-exam-draft-'+x.dataset.draft;x.value=safe.get(key)||'';x.addEventListener('input',()=>safe.set(key,x.value))});let engine;document.querySelectorAll('[data-run]').forEach(button=>button.addEventListener('click',async()=>{const id=button.dataset.run;const out=document.getElementById('result-'+id);const code=document.getElementById('draft-'+id).value;out.hidden=false;if(!code.trim()){out.textContent='Сначала напиши SQL.';return}button.disabled=true;let db;try{engine=engine||await initSqlJs();db=new engine.Database();db.run('PRAGMA foreign_keys = ON');const results=db.exec(code);out.textContent=results.length?results.map(r=>r.columns.join(' | ')+'\n'+r.values.map(row=>row.map(v=>v===null?'NULL':String(v)).join(' | ')).join('\n')).join('\n\n'):'Команды выполнены.'}catch(e){out.textContent='Ошибка SQL: '+e.message}finally{if(db)db.close();button.disabled=false}}))})();</script></body></html>
